@@ -1,0 +1,63 @@
+signal_routings:
+  - id: route:speedtobody
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd_2
+    target_bus_ref: bus:can_2
+    name: SpeedToBody
+    signal_ref: sig:vehiclespeed
+    asil: ASIL_C
+    description: Review / 设计要求，待注入验证 · SM70 [fm:route.speedtobody::gateway_loss] Expire body speed locally, inhibit speed-based locking / 车身接收端检测转发超时，停用基于车速的落锁
+  - id: route:speedtodrive
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd_2
+    target_bus_ref: bus:can_fd
+    name: SpeedToDrive
+    signal_ref: sig:vehiclespeed
+    asil: ASIL_C
+    description: Review / 设计要求，待注入验证 · SM71 [fm:route.speedtodrive::gateway_loss] Drive controller cross-check motor speed before continued use / 动力接收端转发超时，核对独立电机转速并退出巡航
+  - id: route:parkingtodrive
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd_2
+    target_bus_ref: bus:can_fd
+    name: ParkingToDrive
+    signal_ref: sig:parkingstate
+    asil: ASIL_C
+    description: Review / 设计要求，待注入验证 · SM47 [fm:route.parkingtodrive::gateway_loss] Drive receiver must reject stale park authorization / 动力侧驻车转发超时后禁止按旧状态释放互锁
+  - id: route:parkingtobody
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd_2
+    target_bus_ref: bus:can_2
+    name: ParkingToBody
+    signal_ref: sig:parkingstate
+    asil: ASIL_C
+    description: Review / 设计要求，待注入验证 · SM46 [fm:route.parkingtobody::gateway_loss] Body receiver must age out parking status / 车身侧独立检查驻车转发超时，禁止依赖驻车条件的自动动作
+  - id: route:wakedrive
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_2
+    target_bus_ref: bus:can_fd
+    name: WakeDrive
+    signal_ref: sig:wakereason
+  - id: route:wakechassis
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_2
+    target_bus_ref: bus:can_fd_2
+    name: WakeChassis
+    signal_ref: sig:wakereason
+  - id: route:sleeptobody
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd
+    target_bus_ref: bus:can_2
+    name: SleepToBody
+    signal_ref: sig:sleepready
+  - id: route:sleeptochassis
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd
+    target_bus_ref: bus:can_fd_2
+    name: SleepToChassis
+    signal_ref: sig:sleepready
+  - id: route:chargetobody
+    gateway_ecu_ref: ecu:central_computer_1
+    source_bus_ref: bus:can_fd
+    target_bus_ref: bus:can_2
+    name: ChargeToBody
+    signal_ref: sig:chargeprogress

@@ -1,0 +1,7 @@
+project_name: ee-arch-example1
+design_scope: vehicle
+project_version: 0.1.0
+schema_version: '1.2'
+description: Battery electric vehicle with central gateway and domain 
+  controllers / 集中式网关与分域控制器纯电乘用车
+default_variant: default

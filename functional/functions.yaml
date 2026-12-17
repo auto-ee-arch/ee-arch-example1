@@ -1,0 +1,437 @@
+functions:
+  - id: fn:collectsoftwareversions
+    name: CollectSoftwareVersions
+    asil: QM
+    description: Gateway inventories ECU software versions before update planning / 网关在编排升级任务前汇总各控制器的软件版本
+    req_refs:
+      - req:ota_collect_ecu_versions
+    component_refs:
+      - comp:collectsoftwareversions
+  - id: fn:resumepackagedownload
+    name: ResumePackageDownload
+    asil: QM
+    description: T-Box resumes at the last verified block / 车联网终端从上次校验通过的分块继续下载
+    req_refs:
+      - req:ota_resume_downloads_on_t_box
+    component_refs:
+      - comp:resumepackagedownload
+  - id: fn:verifypackagesignature
+    name: VerifyPackageSignature
+    asil: QM
+    description: OTA · Gateway shall reject unsigned packages / 网关拒绝未签名升级包
+    req_refs:
+      - req:ota_gateway_shall_reject_unsigned_packages
+    component_refs:
+      - comp:verifypackagesignature
+  - id: fn:checkinstallconsent
+    name: CheckInstallConsent
+    asil: QM
+    description: OTA · Require parking and driver consent / 驻车并取得驾驶员同意后升级
+    req_refs:
+      - req:ota_require_parking_and_driver_consent
+    component_refs:
+      - comp:checkinstallconsent
+  - id: fn:scheduleflashing
+    name: ScheduleFlashing
+    asil: QM
+    description: OTA · Schedule flashing by dependency / 网关按依赖顺序调度刷写
+    req_refs:
+      - req:ota_schedule_flashing_by_dependency
+    component_refs:
+      - comp:scheduleflashing
+      - comp:installbatteryimage
+  - id: fn:verifyinstalledversion
+    name: VerifyInstalledVersion
+    asil: QM
+    description: OTA · Verify target versions after reboot / 重启后核对目标版本
+    req_refs:
+      - req:ota_verify_target_versions_after_reboot
+    component_refs:
+      - comp:verifyinstalledversion
+  - id: fn:rollbacksoftware
+    name: RollbackSoftware
+    asil: QM
+    description: OTA · Recover previous version on failure / 失败后恢复上一版本
+    req_refs:
+      - req:ota_recover_previous_version_on_failure
+    component_refs:
+      - comp:rollbacksoftware
+  - id: fn:detectbusanomaly
+    name: DetectBusAnomaly
+    asil: QM
+    description: IDPS · Detect abnormal CAN traffic at Gateway / 网关检测异常总线流量
+    req_refs:
+      - req:idps_detect_abnormal_can_traffic_at_gateway
+    component_refs:
+      - comp:detectbusanomaly
+      - comp:reportbodytraffic
+  - id: fn:detectadasserviceanomaly
+    name: DetectAdasServiceAnomaly
+    asil: QM
+    description: IDPS · Detect anomalous ADAS services / 驾驶域检测异常服务
+    req_refs:
+      - req:idps_detect_anomalous_adas_services
+    component_refs:
+      - comp:detectadasserviceanomaly
+  - id: fn:monitorcabinconnections
+    name: MonitorCabinConnections
+    asil: QM
+    description: IDPS · Monitor Info network connections / 座舱监测网络连接
+    req_refs:
+      - req:idps_monitor_info_network_connections
+    component_refs:
+      - comp:monitorcabinconnections
+  - id: fn:detectremotesessionanomaly
+    name: DetectRemoteSessionAnomaly
+    asil: QM
+    description: IDPS · Detect unusual T-Box sessions / 车联网终端检测异常会话
+    req_refs:
+      - req:idps_detect_unusual_t_box_sessions
+    component_refs:
+      - comp:detectremotesessionanomaly
+  - id: fn:correlatesecurityevents
+    name: CorrelateSecurityEvents
+    asil: QM
+    description: IDPS · Correlate sensor events at Sec / 安全控制器关联各节点事件
+    req_refs:
+      - req:idps_correlate_sensor_events_at_sec
+    component_refs:
+      - comp:correlatesecurityevents
+  - id: fn:uploadsecurityincident
+    name: UploadSecurityIncident
+    asil: QM
+    description: IDPS · Upload incidents via T-Box / 经车联网终端上报安全事件
+    req_refs:
+      - req:idps_upload_incidents_via_t_box
+    component_refs:
+      - comp:uploadsecurityincident
+  - id: fn:adaptivecruisecontrol
+    name: AdaptiveCruiseControl
+    asil: ASIL_C
+    description: ADAS · Adapt speed to lead vehicle / 自适应巡航跟车
+    req_refs:
+      - req:adas_adapt_speed_to_lead_vehicle
+    component_refs:
+      - comp:adaptivecruisecontrol
+      - comp:measureleadrange
+  - id: fn:automaticemergencybraking
+    name: AutomaticEmergencyBraking
+    asil: ASIL_D
+    description: ADAS · Brake for imminent frontal collision / 前向碰撞紧急制动
+    req_refs:
+      - req:adas_brake_for_imminent_frontal_collision
+    component_refs:
+      - comp:automaticemergencybraking
+      - comp:relaybrakerequest
+  - id: fn:lanekeepingassist
+    name: LaneKeepingAssist
+    asil: ASIL_D
+    description: ADAS · Correct lane departure / 车道保持辅助
+    req_refs:
+      - req:adas_correct_lane_departure
+    component_refs:
+      - comp:lanekeepingassist
+      - comp:measurelaneoffset
+      - comp:applysteering
+  - id: fn:blindspotwarning
+    name: BlindSpotWarning
+    asil: ASIL_B
+    description: ADAS · Warn of blind spot occupancy / 盲区占用告警
+    req_refs:
+      - req:adas_warn_of_blind_spot_occupancy
+    component_refs:
+      - comp:blindspotwarning
+      - comp:detectsidetarget
+  - id: fn:parkingsteeringassist
+    name: ParkingSteeringAssist
+    asil: ASIL_B
+    description: ADAS · Assist steering during parking / 泊车转向辅助
+    req_refs:
+      - req:adas_assist_steering_during_parking
+    component_refs:
+      - comp:parkingsteeringassist
+  - id: fn:notifysensorloss
+    name: NotifySensorLoss
+    asil: QM
+    description: ADAS · Notify driver of sensor loss / 感知失效时提示驾驶员
+    req_refs:
+      - req:adas_notify_driver_of_sensor_loss
+    component_refs:
+      - comp:notifysensorloss
+  - id: fn:routeremotesession
+    name: RouteRemoteSession
+    asil: QM
+    description: Diagnostics · Forward remote sessions through T-Box and Gateway / 经车联网终端和网关转发远程会话
+    req_refs:
+      - req:diagnostics_forward_remote_sessions_through_t_box_and_gateway
+    component_refs:
+      - comp:routeremotesession
+  - id: fn:readremotedtc
+    name: ReadRemoteDTC
+    asil: QM
+    description: Diagnostics · Read fault codes remotely / 远程读取故障码
+    req_refs:
+      - req:diagnostics_read_fault_codes_remotely
+    component_refs:
+      - comp:readremotedtc
+  - id: fn:clearauthorizeddtc
+    name: ClearAuthorizedDTC
+    asil: QM
+    description: Diagnostics · Clear fault codes when permitted / 条件满足时清除故障码
+    req_refs:
+      - req:diagnostics_clear_fault_codes_when_permitted
+    component_refs:
+      - comp:clearauthorizeddtc
+  - id: fn:readdataidentifier
+    name: ReadDataIdentifier
+    asil: QM
+    description: Diagnostics · Read data by identifier / 按标识符读取数据
+    req_refs:
+      - req:diagnostics_read_data_by_identifier
+    component_refs:
+      - comp:readdataidentifier
+      - comp:readbatterydata
+  - id: fn:handlelocaldoip
+    name: HandleLocalDoIP
+    asil: QM
+    description: Diagnostics · Support local DoIP tester / 支持外接以太网诊断仪
+    req_refs:
+      - req:diagnostics_support_local_doip_tester
+    component_refs:
+      - comp:handlelocaldoip
+  - id: fn:returndiagnosticresponse
+    name: ReturnDiagnosticResponse
+    asil: QM
+    description: Diagnostics · Return ECU responses to requester / 将控制器响应返回原请求端
+    req_refs:
+      - req:diagnostics_return_ecu_responses_to_requester
+    component_refs:
+      - comp:returndiagnosticresponse
+  - id: fn:controlmediaplayback
+    name: ControlMediaPlayback
+    asil: QM
+    description: Info · Control audio playback / 控制音频播放
+    req_refs:
+      - req:info_control_audio_playback
+    component_refs:
+      - comp:controlmediaplayback
+      - comp:amplifyaudio
+  - id: fn:displaynavigation
+    name: DisplayNavigation
+    asil: QM
+    description: Info · Display navigation on HUD / 抬头显示导航提示
+    req_refs:
+      - req:info_display_navigation_on_hud
+    component_refs:
+      - comp:displaynavigation
+      - comp:renderturnarrow
+  - id: fn:routebluetoothcall
+    name: RouteBluetoothCall
+    asil: QM
+    description: Info · Route Bluetooth calls / 蓝牙通话音频切换
+    req_refs:
+      - req:info_route_bluetooth_calls
+    component_refs:
+      - comp:routebluetoothcall
+  - id: fn:setclimatebyvoice
+    name: SetClimateByVoice
+    asil: QM
+    description: Info · Set cabin temperature by voice / 语音设定座舱温度
+    req_refs:
+      - req:info_set_cabin_temperature_by_voice
+    component_refs:
+      - comp:setclimatebyvoice
+      - comp:regulatecabintemp
+      - comp:routeclimatesetpoint
+  - id: fn:configureautolock
+    name: ConfigureAutoLock
+    asil: QM
+    description: Info · Configure automatic locking / 配置自动落锁
+    req_refs:
+      - req:info_configure_automatic_locking
+    component_refs:
+      - comp:configureautolock
+  - id: fn:displaystateofcharge
+    name: DisplayStateOfCharge
+    asil: QM
+    description: Info · Display battery charge on cluster / 仪表显示剩余电量
+    req_refs:
+      - req:info_display_battery_charge_on_cluster
+    component_refs:
+      - comp:displaystateofcharge
+      - comp:renderchargegauge
+      - comp:relaychargelevel
+  - id: fn:automaticlighting
+    name: AutomaticLighting
+    asil: ASIL_B
+    description: BCM · Switch lights by ambient brightness / 按环境亮度控制灯光
+    req_refs:
+      - req:bcm_switch_lights_by_ambient_brightness
+    component_refs:
+      - comp:automaticlighting
+      - comp:driveheadlamps
+      - comp:monitorlampduty
+  - id: fn:rainsensitivewiping
+    name: RainSensitiveWiping
+    asil: ASIL_A
+    description: BCM · Adjust wiping to rain intensity / 按雨量调节雨刮
+    req_refs:
+      - req:bcm_adjust_wiping_to_rain_intensity
+    component_refs:
+      - comp:rainsensitivewiping
+      - comp:samplerainlight
+  - id: fn:synchronizedoorlocks
+    name: SynchronizeDoorLocks
+    asil: QM
+    description: BCM · Synchronize door locks / 联动车门锁
+    req_refs:
+      - req:bcm_synchronize_door_locks
+    component_refs:
+      - comp:synchronizedoorlocks
+      - comp:driverightlock
+  - id: fn:controlwindows
+    name: ControlWindows
+    asil: QM
+    description: BCM · Control windows from driver door / 驾驶门集中控制车窗
+    req_refs:
+      - req:bcm_control_windows_from_driver_door
+    component_refs:
+      - comp:controlwindows
+      - comp:driveleftwindow
+  - id: fn:foldmirrors
+    name: FoldMirrors
+    asil: QM
+    description: BCM · Fold mirrors on locking / 锁车折叠后视镜
+    req_refs:
+      - req:bcm_fold_mirrors_on_locking
+    component_refs:
+      - comp:foldmirrors
+      - comp:positionmirror
+      - comp:monitorfoldduration
+  - id: fn:unlockwithkey
+    name: UnlockWithKey
+    asil: QM
+    description: BCM · Unlock after key recognition / 识别有效钥匙后解锁
+    req_refs:
+      - req:bcm_unlock_after_key_recognition
+    component_refs:
+      - comp:unlockwithkey
+      - comp:authenticatekey
+  - id: fn:recallseatposition
+    name: RecallSeatPosition
+    asil: QM
+    description: BCM · Recall seat position / 恢复座椅记忆位置
+    req_refs:
+      - req:bcm_recall_seat_position
+    component_refs:
+      - comp:recallseatposition
+      - comp:positionseat
+  - id: fn:closeroofonrain
+    name: CloseRoofOnRain
+    asil: QM
+    description: BCM · Close sunroof on rain detection / 检测降雨后关闭天窗
+    req_refs:
+      - req:bcm_close_sunroof_on_rain_detection
+    component_refs:
+      - comp:closeroofonrain
+      - comp:driveroof
+  - id: fn:warnlowpressure
+    name: WarnLowPressure
+    asil: ASIL_B
+    description: Body · Warn of low tire pressure / 胎压过低报警
+    req_refs:
+      - req:body_warn_of_low_tire_pressure
+    component_refs:
+      - comp:warnlowpressure
+  - id: fn:limitdrivetorque
+    name: LimitDriveTorque
+    asil: ASIL_D
+    description: EV · Limit motor torque to available power / 按可用功率限制电机扭矩
+    req_refs:
+      - req:ev_limit_motor_torque_to_available_power
+    component_refs:
+      - comp:limitdrivetorque
+      - comp:controlmotor
+  - id: fn:reportdischargelimit
+    name: ReportDischargeLimit
+    asil: ASIL_D
+    description: EV · Report battery discharge limits / 上报电池放电限值
+    req_refs:
+      - req:ev_report_battery_discharge_limits
+    component_refs:
+      - comp:reportdischargelimit
+  - id: fn:regulatecharging
+    name: RegulateCharging
+    asil: QM
+    description: EV · Regulate onboard charging current / 调节车载充电电流
+    req_refs:
+      - req:ev_regulate_onboard_charging_current
+    component_refs:
+      - comp:regulatecharging
+  - id: fn:maintainlowvoltage
+    name: MaintainLowVoltage
+    asil: QM
+    description: EV · Maintain low voltage supply / 维持低压供电
+    req_refs:
+      - req:ev_maintain_low_voltage_supply
+    component_refs:
+      - comp:maintainlowvoltage
+  - id: fn:reportvehiclespeed
+    name: ReportVehicleSpeed
+    asil: ASIL_C
+    description: Chassis · Report vehicle speed / 上报整车车速
+    req_refs:
+      - req:chassis_report_vehicle_speed
+    component_refs:
+      - comp:reportvehiclespeed
+      - comp:relayspeed
+  - id: fn:reportsteeringangle
+    name: ReportSteeringAngle
+    asil: ASIL_D
+    description: Chassis · Provide steering angle feedback / 提供转向角反馈
+    req_refs:
+      - req:chassis_provide_steering_angle_feedback
+    component_refs:
+      - comp:reportsteeringangle
+  - id: fn:requesttorquereduction
+    name: RequestTorqueReduction
+    asil: ASIL_D
+    description: Chassis · Coordinate stability torque reduction / 协调稳定控制降扭
+    req_refs:
+      - req:chassis_coordinate_stability_torque_reduction
+    component_refs:
+      - comp:requesttorquereduction
+  - id: fn:confirmparkingbrake
+    name: ConfirmParkingBrake
+    asil: ASIL_C
+    description: Chassis · Confirm parking brake status / 确认驻车制动状态
+    req_refs:
+      - req:chassis_confirm_parking_brake_status
+    component_refs:
+      - comp:confirmparkingbrake
+      - comp:checkparkingstate
+  - id: fn:wakeonentry
+    name: WakeOnEntry
+    asil: QM
+    description: Power · Wake vehicle on keyless entry / 无钥匙进入唤醒整车
+    req_refs:
+      - req:power_wake_vehicle_on_keyless_entry
+    component_refs:
+      - comp:wakeonentry
+  - id: fn:coordinateshutdown
+    name: CoordinateShutdown
+    asil: QM
+    description: Power · Coordinate shutdown on power off / 下电时协调关机
+    req_refs:
+      - req:power_coordinate_shutdown_on_power_off
+    component_refs:
+      - comp:coordinateshutdown
+      - comp:prepareshutdown
+  - id: fn:enternetworksleep
+    name: EnterNetworkSleep
+    asil: QM
+    description: Power · Sleep after network release / 网络释放后进入休眠
+    req_refs:
+      - req:power_sleep_after_network_release
+    component_refs:
+      - comp:enternetworksleep

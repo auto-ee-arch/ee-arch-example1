@@ -1,0 +1,423 @@
+functional_chains:
+  - id: fc:availabledischargepower
+    name: AvailableDischargePower
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:reportdischargelimit.out.availabledischargepower
+        to: comp:limitdrivetorque.in.availabledischargepower
+        interface: sig:availabledischargepower
+    description: SG14 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Derate traction with a bounded ramp on invalid discharge limit / 放电限值失效时受控降扭
+    asil: ASIL_D
+    safety_goal_ref: req:ev_report_battery_discharge_limits
+  - id: fc:leaddistance
+    name: LeadDistance
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:measureleadrange.out.leaddistance
+        to: comp:adaptivecruisecontrol.in.leaddistance
+        interface: sig:leaddistance
+    description: SG04 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Cancel adaptive cruise on stale range / 距离过期时退出巡航
+    asil: ASIL_C
+    safety_goal_ref: req:adas_adapt_speed_to_lead_vehicle
+  - id: fc:sideobjectmask
+    name: SideObjectMask
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:detectsidetarget.out.sideobjectmask
+        to: comp:blindspotwarning.in.sideobjectmask
+        interface: sig:sideobjectmask
+    description: SG07 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Show blind spot status unavailable / 盲区状态显示不可用
+    asil: ASIL_B
+    safety_goal_ref: req:adas_warn_of_blind_spot_occupancy
+  - id: fc:laneposition
+    name: LanePosition
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:measurelaneoffset.out.laneposition
+        to: comp:lanekeepingassist.in.laneposition
+        interface: sig:laneposition
+    description: SG02 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Ramp out lateral assistance and warn driver / 平稳退出横向辅助并告警
+    asil: ASIL_D
+    safety_goal_ref: req:adas_correct_lane_departure
+  - id: fc:playbackvolume
+    name: PlaybackVolume
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:controlmediaplayback.out.playbackvolume
+        to: comp:amplifyaudio.in.playbackvolume
+        interface: sig:playbackvolume
+  - id: fc:nextturncode
+    name: NextTurnCode
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:displaynavigation.out.nextturncode
+        to: comp:renderturnarrow.in.nextturncode
+        interface: sig:nextturncode
+  - id: fc:batterylevel
+    name: BatteryLevel
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:displaystateofcharge.out.batterylevel
+        to: comp:renderchargegauge.in.batterylevel
+        interface: sig:batterylevel
+  - id: fc:temperaturetarget
+    name: TemperatureTarget
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:routeclimatesetpoint.out.temperaturetarget
+        to: comp:regulatecabintemp.in.temperaturetarget
+        interface: sig:temperaturetarget
+  - id: fc:keyauthorization
+    name: KeyAuthorization
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:authenticatekey.out.keyauthorization
+        to: comp:unlockwithkey.in.keyauthorization
+        interface: sig:keyauthorization
+  - id: fc:windowtarget
+    name: WindowTarget
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:controlwindows.out.windowtarget
+        to: comp:driveleftwindow.in.windowtarget
+        interface: sig:windowtarget
+  - id: fc:lockcommand
+    name: LockCommand
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:synchronizedoorlocks.out.lockcommand
+        to: comp:driverightlock.in.lockcommand
+        interface: sig:lockcommand
+  - id: fc:seatmemoryslot
+    name: SeatMemorySlot
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:recallseatposition.out.seatmemoryslot
+        to: comp:positionseat.in.seatmemoryslot
+        interface: sig:seatmemoryslot
+  - id: fc:roofclosure
+    name: RoofClosure
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:closeroofonrain.out.roofclosure
+        to: comp:driveroof.in.roofclosure
+        interface: sig:roofclosure
+  - id: fc:mirrorfoldcommand
+    name: MirrorFoldCommand
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:foldmirrors.out.mirrorfoldcommand
+        to: comp:positionmirror.in.mirrorfoldcommand
+        interface: sig:mirrorfoldcommand
+  - id: fc:lampmode
+    name: LampMode
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:automaticlighting.out.lampmode
+        to: comp:driveheadlamps.in.lampmode
+        interface: sig:lampmode
+    description: SG10 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Maintain low beam on lost lamp command / 灯光指令丢失时维持近光
+    asil: ASIL_B
+    safety_goal_ref: req:bcm_switch_lights_by_ambient_brightness
+  - id: fc:rainintensity
+    name: RainIntensity
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:samplerainlight.out.rainintensity
+        to: comp:rainsensitivewiping.in.rainintensity
+        interface: sig:rainintensity
+    description: SG11 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Preserve manual wiping on lost rain data / 雨量失效保留手动雨刮
+    asil: ASIL_A
+    safety_goal_ref: req:bcm_adjust_wiping_to_rain_intensity
+  - id: fc:torquelimit
+    name: TorqueLimit
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:limitdrivetorque.out.torquelimit
+        to: comp:controlmotor.in.torquelimit
+        interface: sig:torquelimit
+    description: SG03 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Reject stale torque limits and use independent motor bounds / 限扭值失效时采用独立电机限值
+    asil: ASIL_D
+    safety_goal_ref: req:ev_limit_motor_torque_to_available_power
+  - id: fc:steeringinhibit
+    name: SteeringInhibit
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:relaybrakerequest.out.steeringinhibit
+        to: comp:applysteering.in.steeringinhibit
+        interface: sig:steeringinhibit
+        redundancy_group: steer_paths
+      - from: comp:lanekeepingassist.out.directsteerinhibit
+        to: comp:applysteering.in.directsteerinhibit
+        interface: sig:directsteerinhibit
+        redundancy_group: steer_paths
+    description: SG02 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Inhibit automatic steering if permission is invalid / 许可无效时禁止自动转向
+    asil: ASIL_D
+    safety_goal_ref: req:adas_correct_lane_departure
+  - id: fc:flashblockindex
+    name: FlashBlockIndex
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:scheduleflashing.out.flashblockindex
+        to: comp:installbatteryimage.in.flashblockindex
+        interface: sig:flashblockindex
+  - id: fc:batteryvoltage
+    name: BatteryVoltage
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:readbatterydata.out.batteryvoltage
+        to: comp:readdataidentifier.in.batteryvoltage
+        interface: sig:batteryvoltage
+  - id: fc:vehiclespeed
+    name: VehicleSpeed
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:reportvehiclespeed.out.vehiclespeed
+        to: comp:relayspeed.in.vehiclespeed
+        interface: sig:vehiclespeed
+    description: SG12 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Reject implausible speed and suppress speed-dependent automation / 车速异常时抑制依赖车速的自动功能
+    asil: ASIL_C
+    safety_goal_ref: req:chassis_report_vehicle_speed
+  - id: fc:parkingstate
+    name: ParkingState
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:confirmparkingbrake.out.parkingstate
+        to: comp:checkparkingstate.in.parkingstate
+        interface: sig:parkingstate
+    description: SG06 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Withhold park confirmation and block update / 驻车未确认时禁止刷写
+    asil: ASIL_C
+    safety_goal_ref: req:chassis_confirm_parking_brake_status
+  - id: fc:shutdownrequest
+    name: ShutdownRequest
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:coordinateshutdown.out.shutdownrequest
+        to: comp:prepareshutdown.in.shutdownrequest
+        interface: sig:shutdownrequest
+  - id: fc:bodyanomalycount
+    name: BodyAnomalyCount
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:reportbodytraffic.out.bodyanomalycount
+        to: comp:detectbusanomaly.in.bodyanomalycount
+        interface: sig:bodyanomalycount
+  - id: fc:chargingpowerlimit
+    name: ChargingPowerLimit
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:reportdischargelimit.out.chargingpowerlimit
+        to: comp:regulatecharging.in.chargingpowerlimit
+        interface: sig:chargingpowerlimit
+  - id: fc:converterenable
+    name: ConverterEnable
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:limitdrivetorque.out.converterenable
+        to: comp:maintainlowvoltage.in.converterenable
+        interface: sig:converterenable
+  - id: fc:steeringangleraw
+    name: SteeringAngleRaw
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:reportsteeringangle.out.steeringangleraw
+        to: comp:applysteering.in.steeringangleraw
+        interface: sig:steeringangleraw
+    description: SG13 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Cross-check angle sign and suspend steering overlay / 校验转角方向并暂停叠加转矩
+    asil: ASIL_D
+    safety_goal_ref: req:chassis_provide_steering_angle_feedback
+  - id: fc:brakeintervention
+    name: BrakeIntervention
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:relaybrakerequest.out.brakeintervention
+        to: comp:requesttorquereduction.in.brakeintervention
+        interface: sig:brakeintervention
+        redundancy_group: brake_paths
+      - from: comp:automaticemergencybraking.out.directbrakerequest
+        to: comp:requesttorquereduction.in.directbrakerequest
+        interface: sig:directbrakerequest
+        redundancy_group: brake_paths
+    asil: ASIL_D
+    safety_goal_ref: req:adas_brake_for_imminent_frontal_collision
+    description: SG01 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Reject invalid braking demand and preserve pedal authority / 拒绝异常制动请求并保留踏板控制
+  - id: fc:pressureeventcounter
+    name: PressureEventCounter
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:warnlowpressure.out.pressureeventcounter
+        to: comp:detectbusanomaly.in.pressureeventcounter
+        interface: sig:pressureeventcounter
+    description: SG09 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Indicate tire pressure monitoring unavailable / 胎压监测失效告警
+    asil: ASIL_B
+    safety_goal_ref: req:body_warn_of_low_tire_pressure
+  - id: fc:ambientlight
+    name: AmbientLight
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:samplerainlight.out.ambientlight
+        to: comp:automaticlighting.in.ambientlight
+        interface: sig:ambientlight
+    description: SG10 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Default to low beam on stale ambient reading / 环境亮度过期时开启近光
+    asil: ASIL_B
+    safety_goal_ref: req:bcm_switch_lights_by_ambient_brightness
+  - id: fc:timetocollision
+    name: TimeToCollision
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:measureleadrange.out.timetocollision
+        to: comp:automaticemergencybraking.in.timetocollision
+        interface: sig:timetocollision
+    description: SG01 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Reject unconfirmed collision timing and alert driver / 拒绝未确认碰撞时间并提示驾驶员
+    asil: ASIL_D
+    safety_goal_ref: req:adas_brake_for_imminent_frontal_collision
+  - id: fc:parkingclearance
+    name: ParkingClearance
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:detectsidetarget.out.parkingclearance
+        to: comp:parkingsteeringassist.in.parkingclearance
+        interface: sig:parkingclearance
+    description: SG08 | CRC, sequence or timeout fault / 校验、计数或超时故障 | Stop automated parking on invalid clearance / 间距无效时停止自动泊车
+    asil: ASIL_B
+    safety_goal_ref: req:adas_assist_steering_during_parking
+  - id: fc:callaudiomode
+    name: CallAudioMode
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:routebluetoothcall.out.callaudiomode
+        to: comp:amplifyaudio.in.callaudiomode
+        interface: sig:callaudiomode
+  - id: fc:wakereason
+    name: WakeReason
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:authenticatekey.out.wakereason
+        to: comp:wakeonentry.in.wakereason
+        interface: sig:wakereason
+  - id: fc:installedversion
+    name: InstalledVersion
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:installbatteryimage.out.installedversion
+        to: comp:verifyinstalledversion.in.installedversion
+        interface: sig:installedversion
+  - id: fc:recoverystatus
+    name: RecoveryStatus
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:installbatteryimage.out.recoverystatus
+        to: comp:rollbacksoftware.in.recoverystatus
+        interface: sig:recoverystatus
+  - id: fc:sleepready
+    name: SleepReady
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:prepareshutdown.out.sleepready
+        to: comp:enternetworksleep.in.sleepready
+        interface: sig:sleepready
+  - id: fc:centrallockswitch
+    name: CentralLockSwitch
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:driveleftwindow.out.centrallockswitch
+        to: comp:synchronizedoorlocks.in.centrallockswitch
+        interface: sig:centrallockswitch
+  - id: fc:chargeprogress
+    name: ChargeProgress
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:regulatecharging.out.chargeprogress
+        to: comp:relaychargelevel.in.chargeprogress
+        interface: sig:chargeprogress
+  - id: fc:requesteddid
+    name: RequestedDID
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:readdataidentifier.out.requesteddid
+        to: comp:readbatterydata.in.requesteddid
+        interface: sig:requesteddid
+  - id: fc:directbrakerequest
+    name: DirectBrakeRequest
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:automaticemergencybraking.out.directbrakerequest
+        to: comp:requesttorquereduction.in.directbrakerequest
+        interface: sig:directbrakerequest
+    description: 'SG01 | CRC, sequence or timeout fault / 校验、计数或超时故障 | ESC: accept one fresh authorized demand only. Reject conflicts, preserve pedal and local stability control / 双路去重，冲突退出，保留踏板及稳定控制'
+    asil: ASIL_D
+    safety_goal_ref: req:adas_brake_for_imminent_frontal_collision
+  - id: fc:directsteerinhibit
+    name: DirectSteerInhibit
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:lanekeepingassist.out.directsteerinhibit
+        to: comp:applysteering.in.directsteerinhibit
+        interface: sig:directsteerinhibit
+    description: 'SG02 | CRC, sequence or timeout fault / 校验、计数或超时故障 | EPS: inhibit wins, loss of validity disables assistance. Preserve driver authority / 禁止优先，失效退出，保留人工转向'
+    asil: ASIL_D
+    safety_goal_ref: req:adas_correct_lane_departure
+  - id: fc:cruisetorquerequest
+    name: CruiseTorqueRequest
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:adaptivecruisecontrol.out.cruisetorquerequest
+        to: comp:limitdrivetorque.in.cruisetorquerequest
+        interface: sig:cruisetorquerequest
+    description: 'SG04 | CRC, sequence or timeout fault / 校验、计数或超时故障 | VCU: cancel cruise, retain driver control, clamp torque by BMS and traction limits / 撤销巡航并由本地限扭'
+    asil: ASIL_C
+    safety_goal_ref: req:adas_adapt_speed_to_lead_vehicle
+  - id: fc:directspeedfeedback
+    name: DirectSpeedFeedback
+    req_refs: []
+    e2e_latency_budget_ms: 100
+    steps:
+      - from: comp:reportvehiclespeed.out.directspeedfeedback
+        to: comp:adaptivecruisecontrol.in.directspeedfeedback
+        interface: sig:directspeedfeedback
+    description: 'SG12 | CRC, sequence or timeout fault / 校验、计数或超时故障 | ADAS: compare independent wheel estimate, cancel on mismatch or timeout / 与轮速估计比对，差异或超时退出'
+    asil: ASIL_C
+    safety_goal_ref: req:chassis_report_vehicle_speed

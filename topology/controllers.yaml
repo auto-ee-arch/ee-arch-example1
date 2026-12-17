@@ -1,0 +1,838 @@
+ecus:
+  - id: ecu:central_computer_1
+    name: Gateway
+    req_refs: []
+    ecu_type: CENTRAL_COMPUTE
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_AP
+    ethernet_ports:
+      - name: eth1
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+      - name: eth2
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+      - name: eth3
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+      - name: eth4
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+      - name: eth5
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+    ethernet_switches:
+      - name: sw1
+        ports:
+          - eth1
+          - eth2
+          - eth3
+          - eth4
+          - eth5
+        vlan_ids:
+          - 1
+    ip_address: 10.7.1.1
+    power_in:
+      source_ref: pwr:core
+      max_current_a: 3
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 14
+      peak_w: 25
+      sleep_w: 0.08
+    power_in_redundant:
+      source_ref: pwr:reserve_a
+      max_current_a: 3
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM19 [fm:ecu.central_computer_1::loss_of_function] Isolate failed gateway and expire all routed data / 网关离线时撤销陈旧转发，采用直连控制，禁止依赖网关的刷写和诊断
+  - id: ecu:domain_controller_1
+    name: ADAS
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    ethernet_ports:
+      - name: eth1
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+    ip_address: 10.7.1.2
+    power_in:
+      source_ref: pwr:core
+      max_current_a: 8
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 45
+      peak_w: 90
+      sleep_w: 0.05
+    power_in_redundant:
+      source_ref: pwr:reserve_a
+      max_current_a: 8
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM29 [fm:ecu.domain_controller_1::loss_of_function] External ADAS heartbeat at ESC, EPS and VCU / 执行端独立监测驾驶控制器；双路共失时退出辅助，保持驾驶员控制
+  - id: ecu:domain_controller_2
+    name: Info
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    ethernet_ports:
+      - name: eth1
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+    ip_address: 10.7.1.3
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 4
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 22
+      peak_w: 45
+      sleep_w: 0.05
+  - id: ecu:domain_controller_3
+    name: T-Box
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    ethernet_ports:
+      - name: eth1
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+    ip_address: 10.7.1.4
+    power_in:
+      source_ref: pwr:core
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 5
+      peak_w: 15
+      sleep_w: 0.15
+  - id: ecu:domain_controller_4
+    name: Sec
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    ethernet_ports:
+      - name: eth1
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+    ip_address: 10.7.1.5
+    power_in:
+      source_ref: pwr:core
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 6
+      peak_w: 12
+      sleep_w: 0.06
+  - id: ecu:domain_controller_5
+    name: Diagnostic Tools
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    ethernet_ports:
+      - name: eth1
+        phy: 1000BASE-T1
+        speed_mbps: 1000
+        vlan_ids:
+          - 1
+    description: External workshop tester for local DoIP diagnostics / 外接维修诊断仪，用于本地 DoIP 诊断
+    ip_address: 10.7.1.6
+    power_in:
+      source_ref: pwr:tester
+      max_current_a: 4
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 20
+      peak_w: 45
+      sleep_w: 0.1
+  - id: ecu:ecu_1
+    name: VCU
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 8
+      peak_w: 16
+      sleep_w: 0.02
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM12 [fm:ecu.ecu_1::loss_of_function] Monitor VCU heartbeat at motor controller / 整车控制器掉线时电机本地平滑撤销驱动请求并报告
+  - id: ecu:ecu_2
+    name: BMS
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 6
+      peak_w: 14
+      sleep_w: 0.04
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM13 [fm:ecu.ecu_2::loss_of_function] Independent pack protection and missing BMS detection / 电池节点失联时保留独立电池保护，整车受控降功率
+  - id: ecu:ecu_3
+    name: MCU
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 8
+      peak_w: 18
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM65 [fm:ecu.ecu_3::loss_of_function] Independent inverter inhibit and feedback / 电机控制器失联时由独立硬件执行受控限制并核对输出
+  - id: ecu:ecu_4
+    name: OBC
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 6
+      peak_w: 12
+      sleep_w: 0.01
+  - id: ecu:ecu_5
+    name: DCDC
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 4
+      peak_w: 9
+      sleep_w: 0.01
+  - id: ecu:ecu_1_2
+    name: ESC
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 8
+      peak_w: 18
+      sleep_w: 0.02
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM20 [fm:ecu.ecu_1_2::loss_of_function] Detect ESC silence and preserve base braking / 监测制动控制器心跳；保留基础制动，禁止依赖同一控制器的伪冗余
+  - id: ecu:ecu_2_2
+    name: EPS
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 7
+      peak_w: 15
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM58 [fm:ecu.ecu_2_2::loss_of_function] Fail passive on loss of EPS authority / 转向控制器掉线时禁止叠加，机械转向可用性需台架确认
+  - id: ecu:ecu_3_2
+    name: EPB
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_C
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 3
+      peak_w: 8
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM44 [fm:ecu.ecu_3_2::loss_of_function] Independent hold and rollaway warning / 电子驻车掉线时检查独立保持能力及溜车告警
+  - id: ecu:ecu_4_2
+    name: SAS
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:drive
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 1
+      peak_w: 3
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM59 [fm:ecu.ecu_4_2::loss_of_function] Detect steering sensor silence and sign inconsistency / 检测转角传感器静默、符号不一致，撤销相关自动转向
+  - id: ecu:ecu_1_3
+    name: FrontRadar
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 5
+      peak_w: 9
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_a
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM35 [fm:ecu.ecu_1_3::loss_of_function] Monitor front radar supply and alive counter / 前雷达掉线时不再信任前向目标；告警并退出依赖功能
+  - id: ecu:ecu_2_3
+    name: CornerRadar
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_B
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 4
+      peak_w: 8
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_a
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM39 [fm:ecu.ecu_2_3::loss_of_function] Detect corner radar loss and inhibit parking / 角雷达掉线后停用相关盲区和泊车辅助
+  - id: ecu:ecu_3_3
+    name: FrontCamera
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_D
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 5
+      peak_w: 10
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_a
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM30 [fm:ecu.ecu_3_3::loss_of_function] Detect camera loss independently of lane confidence / 检测摄像头掉电和帧停滞，退出车道保持
+  - id: ecu:ecu_1_4
+    name: Cluster
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 8
+      peak_w: 16
+      sleep_w: 0.02
+  - id: ecu:ecu_2_4
+    name: AMP
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 5
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 12
+      peak_w: 60
+      sleep_w: 0.02
+  - id: ecu:ecu_3_4
+    name: HUD
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:cabin
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 6
+      peak_w: 15
+      sleep_w: 0.01
+  - id: ecu:ecu_1_5
+    name: BCM
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_B
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 9
+      peak_w: 20
+      sleep_w: 0.08
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 2
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM04 [fm:ecu.ecu_1_5::loss_of_function] External watchdog and output fallback independent of BCM / 独立看门狗监测车身控制器；执行端在通信丢失时保持近光和手动控制
+  - id: ecu:ecu_2_5
+    name: PEPS
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 2
+      peak_w: 5
+      sleep_w: 0.05
+  - id: ecu:ecu_3_5
+    name: HVAC
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 6
+      peak_w: 12
+      sleep_w: 0.01
+  - id: ecu:ecu_4_3
+    name: TPMS
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_B
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 1
+      peak_w: 3
+      sleep_w: 0.01
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM50 [fm:ecu.ecu_4_3::loss_of_function] Detect TPMS offline separately from normal pressure / 胎压控制器离线时不得显示正常压力；需独立仪表告警
+  - id: ecu:ecu_1_6
+    name: DriverDoor
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 3
+      peak_w: 8
+      sleep_w: 0.02
+    hardware_channels:
+      - name: lock_switch
+        channel_type: DI
+        capacity: 1
+  - id: ecu:ecu_2_6
+    name: PassengerDoor
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 3
+      peak_w: 8
+      sleep_w: 0.02
+  - id: ecu:ecu_1_7
+    name: Seat
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 3
+      peak_w: 7
+      sleep_w: 0.01
+  - id: ecu:ecu_2_7
+    name: Sunroof
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 2
+      peak_w: 6
+      sleep_w: 0.01
+  - id: ecu:ecu_3_6
+    name: Mirror
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: QM
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 2
+      peak_w: 5
+      sleep_w: 0.01
+    hardware_channels:
+      - name: fold_enable
+        channel_type: DO
+        capacity: 1
+  - id: ecu:ecu_1_8
+    name: Lamps
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_B
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 4
+      peak_w: 10
+      sleep_w: 0.01
+    hardware_channels:
+      - name: lamp_pwm
+        channel_type: PWM
+        capacity: 1
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM24 [fm:ecu.ecu_1_8::loss_of_function] Independent lamp fallback and current sensing / 灯具节点失效时检查独立近光电路与仪表告警，需硬件验证
+  - id: ecu:ecu_2_8
+    name: RainLight
+    req_refs: []
+    ecu_type: DOMAIN
+    asil_capability: ASIL_B
+    os_platform: AUTOSAR_CP
+    power_in:
+      source_ref: pwr:body
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_consumption:
+      typical_w: 1
+      peak_w: 3
+      sleep_w: 0.01
+    hardware_channels:
+      - name: rain_sense
+        channel_type: AI
+        capacity: 1
+      - name: light_sense
+        channel_type: AI
+        capacity: 1
+    power_in_redundant:
+      source_ref: pwr:reserve_b
+      max_current_a: 1
+      nominal_voltage_v: 12
+    power_redundant: true
+    description: Review / 设计要求，待注入验证 · SM05 [fm:ecu.ecu_2_8::loss_of_function] Monitor LIN slave presence and sensor supply / 检测从节点离线与传感器欠压；禁用自动雨刮并开启近光
+networks:
+  - id: bus:automotive_ethernet
+    name: AUTOMOTIVE ETHERNET
+    req_refs: []
+    bus_type: AUTOMOTIVE_ETHERNET
+    bitrate_kbps: 1000000
+    vlan_id: 1
+    nodes:
+      - ecu:central_computer_1
+      - ecu:domain_controller_1
+      - ecu:domain_controller_2
+      - ecu:domain_controller_3
+      - ecu:domain_controller_4
+      - ecu:domain_controller_5
+    modeling_stage: physical
+  - id: bus:can_fd
+    name: PowertrainCANFD
+    req_refs: []
+    bus_type: CAN_FD
+    bitrate_kbps: 500
+    data_bitrate_kbps: 2000
+    nodes:
+      - ecu:ecu_1
+      - ecu:ecu_2
+      - ecu:ecu_3
+      - ecu:ecu_4
+      - ecu:ecu_5
+      - ecu:central_computer_1
+    controller_names:
+      ecu:ecu_1: can1
+      ecu:ecu_2: can1
+      ecu:ecu_3: can1
+      ecu:ecu_4: can1
+      ecu:ecu_5: can1
+    description: Review / 设计要求，待注入验证 · SM09 [fm:bus.can_fd::bus_off] Track bus-off and inhibit unbounded drive demand / 动力总线离线时由电机侧限制扭矩；禁止巡航越过本地限值
+  - id: bus:can_fd_2
+    name: ChassisCANFD
+    req_refs: []
+    bus_type: CAN_FD
+    bitrate_kbps: 500
+    data_bitrate_kbps: 2000
+    nodes:
+      - ecu:ecu_1_2
+      - ecu:ecu_2_2
+      - ecu:ecu_3_2
+      - ecu:ecu_4_2
+      - ecu:central_computer_1
+    controller_names:
+      ecu:ecu_1_2: can1
+      ecu:ecu_2_2: can1
+      ecu:ecu_3_2: can1
+      ecu:ecu_4_2: can1
+    description: Review / 设计要求，待注入验证 · SM16 [fm:bus.can_fd_2::bus_off] Monitor chassis bus-off and qualify direct commands / 底盘总线失联时仅接受校验有效的直连指令，保留本地制动和转向
+  - id: bus:can_fd_3
+    name: PerceptionCANFD
+    req_refs: []
+    bus_type: CAN_FD
+    bitrate_kbps: 500
+    data_bitrate_kbps: 2000
+    nodes:
+      - ecu:ecu_1_3
+      - ecu:ecu_2_3
+      - ecu:ecu_3_3
+      - ecu:domain_controller_1
+    controller_names:
+      ecu:ecu_1_3: can1
+      ecu:ecu_2_3: can1
+      ecu:ecu_3_3: can1
+    description: Review / 设计要求，待注入验证 · SM26 [fm:bus.can_fd_3::bus_off] Detect perception bus loss and cancel dependent assistance / 感知总线离线时停用依赖该总线的辅助功能；不得用旧目标继续控制
+  - id: bus:can
+    name: CabinCAN
+    req_refs: []
+    bus_type: CAN
+    bitrate_kbps: 500
+    nodes:
+      - ecu:ecu_1_4
+      - ecu:ecu_2_4
+      - ecu:ecu_3_4
+      - ecu:domain_controller_2
+    controller_names:
+      ecu:ecu_1_4: can1
+      ecu:ecu_2_4: can1
+      ecu:ecu_3_4: can1
+  - id: bus:can_2
+    name: BodyCAN
+    req_refs: []
+    bus_type: CAN
+    bitrate_kbps: 500
+    nodes:
+      - ecu:ecu_1_5
+      - ecu:ecu_2_5
+      - ecu:ecu_3_5
+      - ecu:ecu_4_3
+      - ecu:central_computer_1
+    controller_names:
+      ecu:ecu_1_5: can1
+      ecu:ecu_2_5: can1
+      ecu:ecu_3_5: can1
+      ecu:ecu_4_3: can1
+    description: Review / 设计要求，待注入验证 · SM41 [fm:bus.can_2::bus_off] Expire body status and retain local warnings / 车身总线离线时驻车状态不可用，胎压本地告警需独立保证
+  - id: bus:lin
+    name: DoorLIN
+    req_refs: []
+    bus_type: LIN
+    bitrate_kbps: 20
+    nodes:
+      - ecu:ecu_1_6
+      - ecu:ecu_2_6
+      - ecu:ecu_1_5
+    controller_names:
+      ecu:ecu_1_6: lin1
+      ecu:ecu_2_6: lin1
+  - id: bus:lin_2
+    name: ComfortLIN
+    req_refs: []
+    bus_type: LIN
+    bitrate_kbps: 20
+    nodes:
+      - ecu:ecu_1_7
+      - ecu:ecu_2_7
+      - ecu:ecu_3_6
+      - ecu:ecu_1_5
+    controller_names:
+      ecu:ecu_1_7: lin1
+      ecu:ecu_2_7: lin1
+      ecu:ecu_3_6: lin1
+  - id: bus:lin_3
+    name: LightingLIN
+    req_refs: []
+    bus_type: LIN
+    bitrate_kbps: 20
+    nodes:
+      - ecu:ecu_1_8
+      - ecu:ecu_2_8
+      - ecu:ecu_1_5
+    controller_names:
+      ecu:ecu_1_8: lin1
+      ecu:ecu_2_8: lin1
+    description: Review / 设计要求，待注入验证 · SM01 [fm:bus.lin_3::bus_off] LIN schedule watchdog, local low beam and manual wiping / 检查调度表丢周期；本地维持近光并保留手动雨刮
+  - id: bus:motioncanfd
+    name: MotionCANFD
+    bus_type: CAN_FD
+    bitrate_kbps: 500
+    description: Direct ADAS, ESC, EPS and VCU path / 运动控制直连，独立收发器和线束，接收端校验序号、授权、时效及请求范围；冲突时退出辅助，保留驾驶员控制 | Review / 设计要求，待注入验证 · SM72 [fm:bus.motioncanfd::bus_off] Detect motion bus-off, isolate transceiver and cancel cruise / 直连总线离线时隔离故障收发器，仅保留通过校验的备用路径，撤销巡航
+    data_bitrate_kbps: 2000
+    nodes:
+      - ecu:domain_controller_1
+      - ecu:ecu_1
+      - ecu:ecu_1_2
+      - ecu:ecu_2_2
+ethernet_links:
+  - id: link:ethernet_1
+    name: Central computer 1 to Domain controller 1
+    req_refs: []
+    a:
+      ecu_ref: ecu:central_computer_1
+      port: eth1
+    b:
+      ecu_ref: ecu:domain_controller_1
+      port: eth1
+    speed_mbps: 1000
+  - id: link:ethernet_2
+    name: Central computer 1 to Domain controller 2
+    req_refs: []
+    a:
+      ecu_ref: ecu:central_computer_1
+      port: eth2
+    b:
+      ecu_ref: ecu:domain_controller_2
+      port: eth1
+    speed_mbps: 1000
+  - id: link:ethernet_3
+    name: Central computer 1 to Domain controller 3
+    req_refs: []
+    a:
+      ecu_ref: ecu:central_computer_1
+      port: eth3
+    b:
+      ecu_ref: ecu:domain_controller_3
+      port: eth1
+    speed_mbps: 1000
+  - id: link:ethernet_4
+    name: Central computer 1 to Domain controller 4
+    req_refs: []
+    a:
+      ecu_ref: ecu:central_computer_1
+      port: eth4
+    b:
+      ecu_ref: ecu:domain_controller_4
+      port: eth1
+    speed_mbps: 1000
+  - id: link:ethernet_5
+    name: Central computer 1 to Domain controller 5
+    req_refs: []
+    a:
+      ecu_ref: ecu:central_computer_1
+      port: eth5
+    b:
+      ecu_ref: ecu:domain_controller_5
+      port: eth1
+    speed_mbps: 1000

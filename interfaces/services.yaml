@@ -1,0 +1,87 @@
+services:
+  - id: svc:updatepackage
+    name: UpdatePackage
+    service_id: 4101
+    description: T-Box provides verified blocks to Gateway / 车联网终端向网关提供已校验的数据块
+    methods:
+      - name: read_block
+        method_id: 1
+  - id: svc:updatecontrol
+    name: UpdateControl
+    service_id: 4102
+    description: Gateway schedules installation and rollback / 网关调度安装和回滚
+    methods:
+      - name: request_install
+        method_id: 1
+  - id: svc:securityevent
+    name: SecurityEvent
+    service_id: 4103
+    description: Sec receives IDPS reports / 安全控制器接收分布式检测事件
+    methods:
+      - name: report_event
+        method_id: 1
+  - id: svc:incidentupload
+    name: IncidentUpload
+    service_id: 4104
+    description: T-Box sends correlated incidents to cloud / 车联网终端上传关联事件
+    methods:
+      - name: upload_incident
+        method_id: 1
+  - id: svc:remotediagnostics
+    name: RemoteDiagnostics
+    service_id: 4105
+    description: Gateway handles authorized remote diagnostic requests / 网关处理授权的远程诊断请求
+    methods:
+      - name: execute_diagnostic
+        method_id: 1
+  - id: svc:workshopdiagnostics
+    name: WorkshopDiagnostics
+    service_id: 4106
+    description: Local tester requests DoIP access / 本地诊断仪请求诊断接入
+    methods:
+      - name: start_session
+        method_id: 1
+  - id: svc:vehiclemotion
+    name: VehicleMotion
+    service_id: 4107
+    description: Gateway delivers speed and steering status / 网关提供车速与转向状态
+    methods:
+      - name: get_motion
+        method_id: 1
+    asil: ASIL_C
+  - id: svc:driverassistance
+    name: DriverAssistance
+    service_id: 4108
+    description: ADAS publishes active warnings to Info / 驾驶域向座舱提供告警
+    methods:
+      - name: get_warning
+        method_id: 1
+  - id: svc:cabinsettings
+    name: CabinSettings
+    service_id: 4109
+    description: Gateway forwards cabin and body settings / 网关转发座舱与车身设置
+    methods:
+      - name: set_preference
+        method_id: 1
+  - id: svc:energystatus
+    name: EnergyStatus
+    service_id: 4110
+    description: Gateway reports remaining battery charge / 网关向座舱报告电量
+    methods:
+      - name: get_charge
+        method_id: 1
+  - id: svc:driverequest
+    name: DriveRequest
+    service_id: 4111
+    description: Gateway receives longitudinal and lateral requests / 网关接收纵向与横向控制请求
+    methods:
+      - name: request_motion
+        method_id: 1
+    asil: ASIL_D
+  - id: svc:powermode
+    name: PowerMode
+    service_id: 4112
+    description: Gateway coordinates sleep and wake / 网关协调休眠和唤醒
+    methods:
+      - name: get_power_mode
+        method_id: 1

@@ -1,0 +1,892 @@
+frames:
+  - id: frm:availabledischargepower
+    name: AvailableDischargePower
+    bus_type: CAN_FD
+    can_id: 1
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:availabledischargepower
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:availabledischargepowercrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:availabledischargepowercounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 259
+      crc_signal_ref: sig:availabledischargepowercrc
+      counter_signal_ref: sig:availabledischargepowercounter
+    description: Review / 设计要求，待注入验证 · SM14 [fm:frm.availabledischargepower::loss] Expire discharge power and select conservative limits / 限值报文过期不得继续使用旧高功率值；受控降额
+  - id: frm:leaddistance
+    name: LeadDistance
+    bus_type: CAN_FD
+    can_id: 2
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:leaddistance
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:leaddistancecrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:leaddistancecounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 264
+      crc_signal_ref: sig:leaddistancecrc
+      counter_signal_ref: sig:leaddistancecounter
+    description: Review / 设计要求，待注入验证 · SM36 [fm:frm.leaddistance::loss] Cancel adaptive cruise on stale distance / 车距报文超时取消巡航，禁止保持旧加速请求
+  - id: frm:sideobjectmask
+    name: SideObjectMask
+    bus_type: CAN_FD
+    can_id: 3
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:sideobjectmask
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:sideobjectmaskcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:sideobjectmaskcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_B
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 266
+      crc_signal_ref: sig:sideobjectmaskcrc
+      counter_signal_ref: sig:sideobjectmaskcounter
+    description: Review / 设计要求，待注入验证 · SM55 [fm:frm.sideobjectmask::loss] Reject stale side mask and cancel clear indication / 侧方掩码失效撤销畅通提示
+  - id: frm:laneposition
+    name: LanePosition
+    bus_type: CAN_FD
+    can_id: 4
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:laneposition
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:lanepositioncrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:lanepositioncounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 262
+      crc_signal_ref: sig:lanepositioncrc
+      counter_signal_ref: sig:lanepositioncounter
+    description: Review / 设计要求，待注入验证 · SM31 [fm:frm.laneposition::loss] Invalidate missing lane offset, release lateral authority / 车道位置超时平稳退出横向控制并告警
+  - id: frm:playbackvolume
+    name: PlaybackVolume
+    bus_type: CAN
+    can_id: 5
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:playbackvolume
+        start_bit: 0
+        byte_order: intel
+  - id: frm:nextturncode
+    name: NextTurnCode
+    bus_type: CAN
+    can_id: 6
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:nextturncode
+        start_bit: 0
+        byte_order: intel
+  - id: frm:batterylevel
+    name: BatteryLevel
+    bus_type: CAN
+    can_id: 7
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:batterylevel
+        start_bit: 0
+        byte_order: intel
+  - id: frm:temperaturetarget
+    name: TemperatureTarget
+    bus_type: CAN
+    can_id: 8
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:temperaturetarget
+        start_bit: 0
+        byte_order: intel
+  - id: frm:keyauthorization
+    name: KeyAuthorization
+    bus_type: CAN
+    can_id: 9
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:keyauthorization
+        start_bit: 0
+        byte_order: intel
+  - id: frm:windowtarget
+    name: WindowTarget
+    bus_type: LIN
+    can_id: 10
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 50
+    signals:
+      - signal_ref: sig:windowtarget
+        start_bit: 0
+        byte_order: intel
+  - id: frm:lockcommand
+    name: LockCommand
+    bus_type: LIN
+    can_id: 11
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 50
+    signals:
+      - signal_ref: sig:lockcommand
+        start_bit: 0
+        byte_order: intel
+  - id: frm:seatmemoryslot
+    name: SeatMemorySlot
+    bus_type: LIN
+    can_id: 12
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 50
+    signals:
+      - signal_ref: sig:seatmemoryslot
+        start_bit: 0
+        byte_order: intel
+  - id: frm:roofclosure
+    name: RoofClosure
+    bus_type: LIN
+    can_id: 13
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 50
+    signals:
+      - signal_ref: sig:roofclosure
+        start_bit: 0
+        byte_order: intel
+  - id: frm:mirrorfoldcommand
+    name: MirrorFoldCommand
+    bus_type: LIN
+    can_id: 14
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 75
+    signals:
+      - signal_ref: sig:mirrorfoldcommand
+        start_bit: 0
+        byte_order: intel
+  - id: frm:lampmode
+    name: LampMode
+    bus_type: LIN
+    can_id: 15
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 50
+    signals:
+      - signal_ref: sig:lampmode
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:lampmodecrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:lampmodecounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_B
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 268
+      crc_signal_ref: sig:lampmodecrc
+      counter_signal_ref: sig:lampmodecounter
+    description: Review / 设计要求，待注入验证 · SM25 [fm:frm.lampmode::loss] Local low beam on missing lamp command / 灯光指令超时则本地维持近光，避免熄灯
+  - id: frm:rainintensity
+    name: RainIntensity
+    bus_type: LIN
+    can_id: 16
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 50
+    signals:
+      - signal_ref: sig:rainintensity
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:rainintensitycrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:rainintensitycounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_A
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 270
+      crc_signal_ref: sig:rainintensitycrc
+      counter_signal_ref: sig:rainintensitycounter
+    description: Review / 设计要求，待注入验证 · SM53 [fm:frm.rainintensity::loss] Expire rain sample and allow manual override / 雨量失效切换手动模式，提示驾驶员
+  - id: frm:torquelimit
+    name: TorqueLimit
+    bus_type: CAN_FD
+    can_id: 17
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:torquelimit
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:torquelimitcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:torquelimitcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 258
+      crc_signal_ref: sig:torquelimitcrc
+      counter_signal_ref: sig:torquelimitcounter
+    description: Review / 设计要求，待注入验证 · SM66 [fm:frm.torquelimit::loss] Bound torque locally on command expiry / 转矩上限超时执行本地安全限值，避免突变
+  - id: frm:steeringinhibit
+    name: SteeringInhibit
+    bus_type: CAN_FD
+    can_id: 18
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:steeringinhibit
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:steeringinhibitcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:steeringinhibitcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 261
+      crc_signal_ref: sig:steeringinhibitcrc
+      counter_signal_ref: sig:steeringinhibitcounter
+    description: Review / 设计要求，待注入验证 · SM61 [fm:frm.steeringinhibit::loss] Inhibit on missing permission or disagreement / 网关禁止帧丢失时检查直连，任一路禁止优先，双路不可信即禁用
+  - id: frm:flashblockindex
+    name: FlashBlockIndex
+    bus_type: CAN_FD
+    can_id: 19
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:flashblockindex
+        start_bit: 0
+        byte_order: intel
+  - id: frm:batteryvoltage
+    name: BatteryVoltage
+    bus_type: CAN_FD
+    can_id: 20
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:batteryvoltage
+        start_bit: 0
+        byte_order: intel
+  - id: frm:vehiclespeed
+    name: VehicleSpeed
+    bus_type: CAN_FD
+    can_id: 21
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:vehiclespeed
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:vehiclespeedcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:vehiclespeedcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 271
+      crc_signal_ref: sig:vehiclespeedcrc
+      counter_signal_ref: sig:vehiclespeedcounter
+    description: Review / 设计要求，待注入验证 · SM69 [fm:frm.vehiclespeed::loss] Expire forwarded speed and cancel speed-dependent functions / 源车速帧超时撤销转发，停用依赖该车速的功能
+  - id: frm:parkingstate
+    name: ParkingState
+    bus_type: CAN_FD
+    can_id: 22
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:parkingstate
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:parkingstatecrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:parkingstatecounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 272
+      crc_signal_ref: sig:parkingstatecrc
+      counter_signal_ref: sig:parkingstatecounter
+    description: Review / 设计要求，待注入验证 · SM45 [fm:frm.parkingstate::loss] Invalidate park confirmation on missing sequence / 驻车报文丢失即撤销已确认状态并禁止刷写
+  - id: frm:shutdownrequest
+    name: ShutdownRequest
+    bus_type: CAN_FD
+    can_id: 23
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:shutdownrequest
+        start_bit: 0
+        byte_order: intel
+  - id: frm:bodyanomalycount
+    name: BodyAnomalyCount
+    bus_type: CAN
+    can_id: 24
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:bodyanomalycount
+        start_bit: 0
+        byte_order: intel
+  - id: frm:chargingpowerlimit
+    name: ChargingPowerLimit
+    bus_type: CAN_FD
+    can_id: 25
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:chargingpowerlimit
+        start_bit: 0
+        byte_order: intel
+  - id: frm:converterenable
+    name: ConverterEnable
+    bus_type: CAN_FD
+    can_id: 26
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:converterenable
+        start_bit: 0
+        byte_order: intel
+  - id: frm:steeringangleraw
+    name: SteeringAngleRaw
+    bus_type: CAN_FD
+    can_id: 27
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:steeringangleraw
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:steeringanglerawcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:steeringanglerawcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 260
+      crc_signal_ref: sig:steeringanglerawcrc
+      counter_signal_ref: sig:steeringanglerawcounter
+    description: Review / 设计要求，待注入验证 · SM60 [fm:frm.steeringangleraw::loss] Invalidate stale angle and bound overlay / 转角报文超时使能禁止，禁止以零角替代
+  - id: frm:brakeintervention
+    name: BrakeIntervention
+    bus_type: CAN_FD
+    can_id: 28
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:brakeintervention
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:brakeinterventioncrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:brakeinterventioncounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 257
+      crc_signal_ref: sig:brakeinterventioncrc
+      counter_signal_ref: sig:brakeinterventioncounter
+    description: Review / 设计要求，待注入验证 · SM21 [fm:frm.brakeintervention::loss] Expire relay frame, accept validated direct request / 网关制动帧丢失后仅采用有效直连请求，冲突时降级
+  - id: frm:pressureeventcounter
+    name: PressureEventCounter
+    bus_type: CAN
+    can_id: 29
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:pressureeventcounter
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:pressureeventcountercrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:pressureeventcountercounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_B
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 267
+      crc_signal_ref: sig:pressureeventcountercrc
+      counter_signal_ref: sig:pressureeventcountercounter
+    description: Review / 设计要求，待注入验证 · SM51 [fm:frm.pressureeventcounter::loss] Flag lost pressure events, never infer normal pressure / 事件计数报文失效标记监测未知；计数不能替代压力值
+  - id: frm:ambientlight
+    name: AmbientLight
+    bus_type: LIN
+    can_id: 30
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 75
+    signals:
+      - signal_ref: sig:ambientlight
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:ambientlightcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:ambientlightcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_B
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 269
+      crc_signal_ref: sig:ambientlightcrc
+      counter_signal_ref: sig:ambientlightcounter
+    description: Review / 设计要求，待注入验证 · SM06 [fm:frm.ambientlight::loss] Reject stale lux samples and fall back to low beam / 光照超时禁止沿用亮环境判断，维持近光
+  - id: frm:timetocollision
+    name: TimeToCollision
+    bus_type: CAN_FD
+    can_id: 31
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:timetocollision
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:timetocollisioncrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:timetocollisioncounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 263
+      crc_signal_ref: sig:timetocollisioncrc
+      counter_signal_ref: sig:timetocollisioncounter
+    description: Review / 设计要求，待注入验证 · SM63 [fm:frm.timetocollision::loss] Reject stale collision estimate and indicate unavailable / 碰撞时间超时不得沿用旧制动决策，提示功能不可用
+  - id: frm:parkingclearance
+    name: ParkingClearance
+    bus_type: CAN_FD
+    can_id: 32
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:parkingclearance
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:parkingclearancecrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:parkingclearancecounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_B
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 265
+      crc_signal_ref: sig:parkingclearancecrc
+      counter_signal_ref: sig:parkingclearancecounter
+    description: Review / 设计要求，待注入验证 · SM40 [fm:frm.parkingclearance::loss] Stop assistance when clearance expires / 泊车间距失效即停止自动泊车，禁止外推净空
+  - id: frm:callaudiomode
+    name: CallAudioMode
+    bus_type: CAN
+    can_id: 33
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:callaudiomode
+        start_bit: 0
+        byte_order: intel
+  - id: frm:wakereason
+    name: WakeReason
+    bus_type: CAN
+    can_id: 34
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:wakereason
+        start_bit: 0
+        byte_order: intel
+  - id: frm:installedversion
+    name: InstalledVersion
+    bus_type: CAN_FD
+    can_id: 35
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:installedversion
+        start_bit: 0
+        byte_order: intel
+  - id: frm:recoverystatus
+    name: RecoveryStatus
+    bus_type: CAN_FD
+    can_id: 36
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:recoverystatus
+        start_bit: 0
+        byte_order: intel
+  - id: frm:sleepready
+    name: SleepReady
+    bus_type: CAN_FD
+    can_id: 37
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:sleepready
+        start_bit: 0
+        byte_order: intel
+  - id: frm:centrallockswitch
+    name: CentralLockSwitch
+    bus_type: LIN
+    can_id: 38
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 75
+    signals:
+      - signal_ref: sig:centrallockswitch
+        start_bit: 0
+        byte_order: intel
+  - id: frm:chargeprogress
+    name: ChargeProgress
+    bus_type: CAN_FD
+    can_id: 39
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:chargeprogress
+        start_bit: 0
+        byte_order: intel
+  - id: frm:requesteddid
+    name: RequestedDID
+    bus_type: CAN_FD
+    can_id: 40
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:requesteddid
+        start_bit: 0
+        byte_order: intel
+  - id: frm:vehiclespeed_2
+    name: VehicleSpeed
+    bus_type: CAN
+    can_id: 41
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:vehiclespeed
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:vehiclespeedcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:vehiclespeedcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 271
+      crc_signal_ref: sig:vehiclespeedcrc
+      counter_signal_ref: sig:vehiclespeedcounter
+  - id: frm:vehiclespeed_3
+    name: VehicleSpeed
+    bus_type: CAN_FD
+    can_id: 42
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:vehiclespeed
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:vehiclespeedcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:vehiclespeedcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 271
+      crc_signal_ref: sig:vehiclespeedcrc
+      counter_signal_ref: sig:vehiclespeedcounter
+  - id: frm:parkingstate_2
+    name: ParkingState
+    bus_type: CAN_FD
+    can_id: 43
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:parkingstate
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:parkingstatecrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:parkingstatecounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 272
+      crc_signal_ref: sig:parkingstatecrc
+      counter_signal_ref: sig:parkingstatecounter
+  - id: frm:parkingstate_3
+    name: ParkingState
+    bus_type: CAN
+    can_id: 44
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:parkingstate
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:parkingstatecrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:parkingstatecounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 272
+      crc_signal_ref: sig:parkingstatecrc
+      counter_signal_ref: sig:parkingstatecounter
+  - id: frm:wakereason_2
+    name: WakeReason
+    bus_type: CAN_FD
+    can_id: 45
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:wakereason
+        start_bit: 0
+        byte_order: intel
+  - id: frm:wakereason_3
+    name: WakeReason
+    bus_type: CAN_FD
+    can_id: 46
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:wakereason
+        start_bit: 0
+        byte_order: intel
+  - id: frm:sleepready_2
+    name: SleepReady
+    bus_type: CAN
+    can_id: 47
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:sleepready
+        start_bit: 0
+        byte_order: intel
+  - id: frm:sleepready_3
+    name: SleepReady
+    bus_type: CAN_FD
+    can_id: 48
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:sleepready
+        start_bit: 0
+        byte_order: intel
+  - id: frm:chargeprogress_2
+    name: ChargeProgress
+    bus_type: CAN
+    can_id: 49
+    is_fd: false
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:chargeprogress
+        start_bit: 0
+        byte_order: intel
+  - id: frm:directbrakerequest
+    name: DirectBrakeRequest
+    bus_type: CAN_FD
+    can_id: 50
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:directbrakerequest
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:directbrakerequestcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:directbrakerequestcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 273
+      crc_signal_ref: sig:directbrakerequestcrc
+      counter_signal_ref: sig:directbrakerequestcounter
+    description: Review / 设计要求，待注入验证 · SM74 [fm:frm.directbrakerequest::loss] ESC rejects duplicates and checks gateway validity / 直连制动丢失时核对备用路径授权和新鲜度，禁止叠加执行
+  - id: frm:directsteerinhibit
+    name: DirectSteerInhibit
+    bus_type: CAN_FD
+    can_id: 51
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:directsteerinhibit
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:directsteerinhibitcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:directsteerinhibitcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_D
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 274
+      crc_signal_ref: sig:directsteerinhibitcrc
+      counter_signal_ref: sig:directsteerinhibitcounter
+    description: Review / 设计要求，待注入验证 · SM76 [fm:frm.directsteerinhibit::loss] EPS defaults to inhibit on uncertain state / 直接禁止指令丢失时默认禁止辅助，驾驶员转向优先
+  - id: frm:cruisetorquerequest
+    name: CruiseTorqueRequest
+    bus_type: CAN_FD
+    can_id: 52
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:cruisetorquerequest
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:cruisetorquerequestcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:cruisetorquerequestcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 275
+      crc_signal_ref: sig:cruisetorquerequestcrc
+      counter_signal_ref: sig:cruisetorquerequestcounter
+    description: Review / 设计要求，待注入验证 · SM73 [fm:frm.cruisetorquerequest::loss] VCU expires cruise request and applies battery bounds / 巡航请求丢失由整车控制器撤销自动扭矩，保持电池功率限制
+  - id: frm:directspeedfeedback
+    name: DirectSpeedFeedback
+    bus_type: CAN_FD
+    can_id: 53
+    is_fd: true
+    dlc: 8
+    cycle_time_ms: 10
+    signals:
+      - signal_ref: sig:directspeedfeedback
+        start_bit: 16
+        byte_order: intel
+      - signal_ref: sig:directspeedfeedbackcrc
+        start_bit: 0
+        byte_order: intel
+      - signal_ref: sig:directspeedfeedbackcounter
+        start_bit: 8
+        byte_order: intel
+    asil: ASIL_C
+    e2e_protection:
+      profile: PROFILE_01
+      data_id: 276
+      crc_signal_ref: sig:directspeedfeedbackcrc
+      counter_signal_ref: sig:directspeedfeedbackcounter
+    description: Review / 设计要求，待注入验证 · SM75 [fm:frm.directspeedfeedback::loss] ADAS expires direct speed, cross-checks other source / 直接车速失效时核对备用来源，无法确认则退出巡航

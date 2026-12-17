@@ -1,0 +1,537 @@
+logical_components:
+  - id: comp:collectsoftwareversions
+    name: CollectSoftwareVersions
+    asil: QM
+  - id: comp:resumepackagedownload
+    name: ResumePackageDownload
+    asil: QM
+  - id: comp:verifypackagesignature
+    name: VerifyPackageSignature
+    asil: QM
+  - id: comp:checkinstallconsent
+    name: CheckInstallConsent
+    asil: QM
+  - id: comp:scheduleflashing
+    name: ScheduleFlashing
+    asil: QM
+    outputs:
+      - name: flashblockindex
+        interface_ref: sig:flashblockindex
+  - id: comp:verifyinstalledversion
+    name: VerifyInstalledVersion
+    asil: QM
+    inputs:
+      - name: installedversion
+        interface_ref: sig:installedversion
+  - id: comp:rollbacksoftware
+    name: RollbackSoftware
+    asil: QM
+    inputs:
+      - name: recoverystatus
+        interface_ref: sig:recoverystatus
+  - id: comp:detectbusanomaly
+    name: DetectBusAnomaly
+    asil: QM
+    inputs:
+      - name: bodyanomalycount
+        interface_ref: sig:bodyanomalycount
+      - name: pressureeventcounter
+        interface_ref: sig:pressureeventcounter
+    description: Review / 设计要求，待注入验证 · SM48 [fm:comp.detectbusanomaly::omission] Decouple pressure warning from IDPS availability / 安全监测任务漏执行时独立报告监测失效，胎压告警不得依赖入侵检测
+  - id: comp:detectadasserviceanomaly
+    name: DetectAdasServiceAnomaly
+    asil: QM
+  - id: comp:monitorcabinconnections
+    name: MonitorCabinConnections
+    asil: QM
+  - id: comp:detectremotesessionanomaly
+    name: DetectRemoteSessionAnomaly
+    asil: QM
+  - id: comp:correlatesecurityevents
+    name: CorrelateSecurityEvents
+    asil: QM
+  - id: comp:uploadsecurityincident
+    name: UploadSecurityIncident
+    asil: QM
+  - id: comp:adaptivecruisecontrol
+    name: AdaptiveCruiseControl
+    asil: ASIL_C
+    inputs:
+      - name: leaddistance
+        interface_ref: sig:leaddistance
+      - name: directspeedfeedback
+        interface_ref: sig:directspeedfeedback
+    outputs:
+      - name: cruisetorquerequest
+        interface_ref: sig:cruisetorquerequest
+    description: Review / 设计要求，待注入验证 · SM33 [fm:comp.adaptivecruisecontrol::omission] Independent cruise command age and acceleration bound / 巡航任务缺失时整车控制器停止自动加速，保留人工接管
+  - id: comp:automaticemergencybraking
+    name: AutomaticEmergencyBraking
+    asil: ASIL_D
+    inputs:
+      - name: timetocollision
+        interface_ref: sig:timetocollision
+    outputs:
+      - name: directbrakerequest
+        interface_ref: sig:directbrakerequest
+    description: Review / 设计要求，待注入验证 · SM62 [fm:comp.automaticemergencybraking::omission] Check AEB task heartbeat independently of relay / 独立监测紧急制动任务；网关副本不能恢复决策源失效，保留人工制动
+  - id: comp:lanekeepingassist
+    name: LaneKeepingAssist
+    asil: ASIL_D
+    inputs:
+      - name: laneposition
+        interface_ref: sig:laneposition
+    outputs:
+      - name: directsteerinhibit
+        interface_ref: sig:directsteerinhibit
+    description: Review / 设计要求，待注入验证 · SM27 [fm:comp.lanekeepingassist::omission] Supervise lane task and ramp out overlay / 监测车道保持任务期限；转向侧平稳撤销叠加扭矩
+  - id: comp:blindspotwarning
+    name: BlindSpotWarning
+    asil: ASIL_B
+    inputs:
+      - name: sideobjectmask
+        interface_ref: sig:sideobjectmask
+    description: Review / 设计要求，待注入验证 · SM54 [fm:comp.blindspotwarning::omission] Watch warning output and display unavailable / 盲区提示任务无输出时显示不可用，禁止提示通道畅通
+  - id: comp:parkingsteeringassist
+    name: ParkingSteeringAssist
+    asil: ASIL_B
+    inputs:
+      - name: parkingclearance
+        interface_ref: sig:parkingclearance
+    description: Review / 设计要求，待注入验证 · SM38 [fm:comp.parkingsteeringassist::omission] Monitor park planner deadline, stop automatic motion / 泊车规划超时停止自动动作，提示接管
+  - id: comp:notifysensorloss
+    name: NotifySensorLoss
+    asil: QM
+  - id: comp:routeremotesession
+    name: RouteRemoteSession
+    asil: QM
+  - id: comp:readremotedtc
+    name: ReadRemoteDTC
+    asil: QM
+  - id: comp:clearauthorizeddtc
+    name: ClearAuthorizedDTC
+    asil: QM
+  - id: comp:readdataidentifier
+    name: ReadDataIdentifier
+    asil: QM
+    inputs:
+      - name: batteryvoltage
+        interface_ref: sig:batteryvoltage
+    outputs:
+      - name: requesteddid
+        interface_ref: sig:requesteddid
+  - id: comp:handlelocaldoip
+    name: HandleLocalDoIP
+    asil: QM
+  - id: comp:returndiagnosticresponse
+    name: ReturnDiagnosticResponse
+    asil: QM
+  - id: comp:controlmediaplayback
+    name: ControlMediaPlayback
+    asil: QM
+    outputs:
+      - name: playbackvolume
+        interface_ref: sig:playbackvolume
+  - id: comp:displaynavigation
+    name: DisplayNavigation
+    asil: QM
+    outputs:
+      - name: nextturncode
+        interface_ref: sig:nextturncode
+  - id: comp:routebluetoothcall
+    name: RouteBluetoothCall
+    asil: QM
+    outputs:
+      - name: callaudiomode
+        interface_ref: sig:callaudiomode
+  - id: comp:setclimatebyvoice
+    name: SetClimateByVoice
+    asil: QM
+  - id: comp:configureautolock
+    name: ConfigureAutoLock
+    asil: QM
+  - id: comp:displaystateofcharge
+    name: DisplayStateOfCharge
+    asil: QM
+    outputs:
+      - name: batterylevel
+        interface_ref: sig:batterylevel
+  - id: comp:automaticlighting
+    name: AutomaticLighting
+    asil: ASIL_B
+    outputs:
+      - name: lampmode
+        interface_ref: sig:lampmode
+    inputs:
+      - name: ambientlight
+        interface_ref: sig:ambientlight
+    description: Review / 设计要求，待注入验证 · SM02 [fm:comp.automaticlighting::omission] Monitor lighting task alive and force low beam on silence / 监测灯控任务心跳；无输出时独立请求近光
+  - id: comp:rainsensitivewiping
+    name: RainSensitiveWiping
+    asil: ASIL_A
+    inputs:
+      - name: rainintensity
+        interface_ref: sig:rainintensity
+    description: Review / 设计要求，待注入验证 · SM52 [fm:comp.rainsensitivewiping::omission] Monitor automatic wiping and retain manual switch / 雨刮任务超时停用自动模式并保留手动开关
+  - id: comp:synchronizedoorlocks
+    name: SynchronizeDoorLocks
+    asil: QM
+    outputs:
+      - name: lockcommand
+        interface_ref: sig:lockcommand
+    inputs:
+      - name: centrallockswitch
+        interface_ref: sig:centrallockswitch
+  - id: comp:controlwindows
+    name: ControlWindows
+    asil: QM
+    outputs:
+      - name: windowtarget
+        interface_ref: sig:windowtarget
+  - id: comp:foldmirrors
+    name: FoldMirrors
+    asil: QM
+    outputs:
+      - name: mirrorfoldcommand
+        interface_ref: sig:mirrorfoldcommand
+  - id: comp:unlockwithkey
+    name: UnlockWithKey
+    asil: QM
+    inputs:
+      - name: keyauthorization
+        interface_ref: sig:keyauthorization
+  - id: comp:recallseatposition
+    name: RecallSeatPosition
+    asil: QM
+    outputs:
+      - name: seatmemoryslot
+        interface_ref: sig:seatmemoryslot
+  - id: comp:closeroofonrain
+    name: CloseRoofOnRain
+    asil: QM
+    outputs:
+      - name: roofclosure
+        interface_ref: sig:roofclosure
+  - id: comp:warnlowpressure
+    name: WarnLowPressure
+    asil: ASIL_B
+    outputs:
+      - name: pressureeventcounter
+        interface_ref: sig:pressureeventcounter
+    description: Review / 设计要求，待注入验证 · SM49 [fm:comp.warnlowpressure::omission] Monitor pressure task and report unavailable / 胎压任务无输出时触发监测不可用提示
+  - id: comp:limitdrivetorque
+    name: LimitDriveTorque
+    asil: ASIL_D
+    inputs:
+      - name: availabledischargepower
+        interface_ref: sig:availabledischargepower
+      - name: cruisetorquerequest
+        interface_ref: sig:cruisetorquerequest
+    outputs:
+      - name: torquelimit
+        interface_ref: sig:torquelimit
+      - name: converterenable
+        interface_ref: sig:converterenable
+    description: Review / 设计要求，待注入验证 · SM10 [fm:comp.limitdrivetorque::omission] Independent torque envelope and deadline monitor / 监控限扭任务期限；电机端独立执行转矩包络
+  - id: comp:reportdischargelimit
+    name: ReportDischargeLimit
+    asil: ASIL_D
+    outputs:
+      - name: availabledischargepower
+        interface_ref: sig:availabledischargepower
+      - name: chargingpowerlimit
+        interface_ref: sig:chargingpowerlimit
+    description: Review / 设计要求，待注入验证 · SM11 [fm:comp.reportdischargelimit::omission] Monitor battery limit task, derate conservatively / 放电限值发布任务失效时通知整车受控降扭
+  - id: comp:regulatecharging
+    name: RegulateCharging
+    asil: QM
+    inputs:
+      - name: chargingpowerlimit
+        interface_ref: sig:chargingpowerlimit
+    outputs:
+      - name: chargeprogress
+        interface_ref: sig:chargeprogress
+  - id: comp:maintainlowvoltage
+    name: MaintainLowVoltage
+    asil: QM
+    inputs:
+      - name: converterenable
+        interface_ref: sig:converterenable
+  - id: comp:reportvehiclespeed
+    name: ReportVehicleSpeed
+    asil: ASIL_C
+    outputs:
+      - name: vehiclespeed
+        interface_ref: sig:vehiclespeed
+      - name: directspeedfeedback
+        interface_ref: sig:directspeedfeedback
+    description: Review / 设计要求，待注入验证 · SM68 [fm:comp.reportvehiclespeed::omission] Check wheel speed fusion and mark both outputs invalid / 车速生成任务无输出时两路同时失效，检查独立轮速来源
+  - id: comp:reportsteeringangle
+    name: ReportSteeringAngle
+    asil: ASIL_D
+    outputs:
+      - name: steeringangleraw
+        interface_ref: sig:steeringangleraw
+    description: Review / 设计要求，待注入验证 · SM57 [fm:comp.reportsteeringangle::omission] Plausibility against yaw and wheel speeds / 转角发布中断时结合横摆及轮速识别失效并停用辅助
+  - id: comp:requesttorquereduction
+    name: RequestTorqueReduction
+    asil: ASIL_D
+    inputs:
+      - name: brakeintervention
+        interface_ref: sig:brakeintervention
+      - name: directbrakerequest
+        interface_ref: sig:directbrakerequest
+    description: Review / 设计要求，待注入验证 · SM18 [fm:comp.requesttorquereduction::omission] Independently supervise ESC torque arbitration / 独立监测稳定控制仲裁任务，失效时本地限扭并保留驾驶员制动
+  - id: comp:confirmparkingbrake
+    name: ConfirmParkingBrake
+    asil: ASIL_C
+    outputs:
+      - name: parkingstate
+        interface_ref: sig:parkingstate
+    description: Review / 设计要求，待注入验证 · SM43 [fm:comp.confirmparkingbrake::omission] Check clamp feedback against independent standstill / 驻车确认任务丢失时不得推断夹紧；核对静止及夹紧反馈
+  - id: comp:wakeonentry
+    name: WakeOnEntry
+    asil: QM
+    inputs:
+      - name: wakereason
+        interface_ref: sig:wakereason
+  - id: comp:coordinateshutdown
+    name: CoordinateShutdown
+    asil: QM
+    outputs:
+      - name: shutdownrequest
+        interface_ref: sig:shutdownrequest
+  - id: comp:enternetworksleep
+    name: EnterNetworkSleep
+    asil: QM
+    inputs:
+      - name: sleepready
+        interface_ref: sig:sleepready
+  - id: comp:measureleadrange
+    name: MeasureLeadRange
+    asil: ASIL_D
+    outputs:
+      - name: leaddistance
+        interface_ref: sig:leaddistance
+      - name: timetocollision
+        interface_ref: sig:timetocollision
+    description: Review / 设计要求，待注入验证 · SM34 [fm:comp.measureleadrange::omission] Check radar target update and freshness / 目标测距任务丢失时撤销跟车并报告碰撞辅助不可用
+  - id: comp:detectsidetarget
+    name: DetectSideTarget
+    asil: ASIL_B
+    outputs:
+      - name: sideobjectmask
+        interface_ref: sig:sideobjectmask
+      - name: parkingclearance
+        interface_ref: sig:parkingclearance
+    description: Review / 设计要求，待注入验证 · SM37 [fm:comp.detectsidetarget::omission] Detect missing side detections without declaring clear / 侧方目标任务无输出时显示不可用，避免误报安全
+  - id: comp:measurelaneoffset
+    name: MeasureLaneOffset
+    asil: ASIL_D
+    outputs:
+      - name: laneposition
+        interface_ref: sig:laneposition
+    description: Review / 设计要求，待注入验证 · SM28 [fm:comp.measurelaneoffset::omission] Detect missing lane model and publish unavailable / 车道测量无输出时明确失效，禁止将零偏差代作有效车道
+  - id: comp:amplifyaudio
+    name: AmplifyAudio
+    asil: QM
+    inputs:
+      - name: playbackvolume
+        interface_ref: sig:playbackvolume
+      - name: callaudiomode
+        interface_ref: sig:callaudiomode
+  - id: comp:renderturnarrow
+    name: RenderTurnArrow
+    asil: QM
+    inputs:
+      - name: nextturncode
+        interface_ref: sig:nextturncode
+  - id: comp:renderchargegauge
+    name: RenderChargeGauge
+    asil: QM
+    inputs:
+      - name: batterylevel
+        interface_ref: sig:batterylevel
+  - id: comp:regulatecabintemp
+    name: RegulateCabinTemp
+    asil: QM
+    inputs:
+      - name: temperaturetarget
+        interface_ref: sig:temperaturetarget
+  - id: comp:authenticatekey
+    name: AuthenticateKey
+    asil: QM
+    outputs:
+      - name: keyauthorization
+        interface_ref: sig:keyauthorization
+      - name: wakereason
+        interface_ref: sig:wakereason
+  - id: comp:driveleftwindow
+    name: DriveLeftWindow
+    asil: QM
+    inputs:
+      - name: windowtarget
+        interface_ref: sig:windowtarget
+      - name: lock_switch
+        interface_ref: sig:lockinput
+        hardware_io: DI
+    outputs:
+      - name: centrallockswitch
+        interface_ref: sig:centrallockswitch
+  - id: comp:driverightlock
+    name: DriveRightLock
+    asil: QM
+    inputs:
+      - name: lockcommand
+        interface_ref: sig:lockcommand
+  - id: comp:positionseat
+    name: PositionSeat
+    asil: QM
+    inputs:
+      - name: seatmemoryslot
+        interface_ref: sig:seatmemoryslot
+  - id: comp:driveroof
+    name: DriveRoof
+    asil: QM
+    inputs:
+      - name: roofclosure
+        interface_ref: sig:roofclosure
+  - id: comp:positionmirror
+    name: PositionMirror
+    asil: QM
+    inputs:
+      - name: mirrorfoldcommand
+        interface_ref: sig:mirrorfoldcommand
+    outputs:
+      - name: fold_enable
+        interface_ref: sig:foldenable
+        hardware_io: DO
+  - id: comp:driveheadlamps
+    name: DriveHeadlamps
+    asil: ASIL_B
+    inputs:
+      - name: lampmode
+        interface_ref: sig:lampmode
+    outputs:
+      - name: lamp_pwm
+        interface_ref: sig:lampduty
+        hardware_io: PWM
+    description: Review / 设计要求，待注入验证 · SM23 [fm:comp.driveheadlamps::omission] Monitor lamp command against measured driver current / 比较灯光指令与驱动电流；异常触发独立近光旁路
+  - id: comp:samplerainlight
+    name: SampleRainLight
+    asil: ASIL_B
+    outputs:
+      - name: rainintensity
+        interface_ref: sig:rainintensity
+      - name: ambientlight
+        interface_ref: sig:ambientlight
+    inputs:
+      - name: rain_sense
+        interface_ref: sig:rainadc
+        hardware_io: AI
+      - name: light_sense
+        interface_ref: sig:lightadc
+        hardware_io: AI
+    description: Review / 设计要求，待注入验证 · SM03 [fm:comp.samplerainlight::omission] Monitor ADC conversion and sensor task deadlines / 检查采样完成标志和任务时限，失效分别报告光照及雨量无效
+  - id: comp:controlmotor
+    name: ControlMotor
+    asil: ASIL_D
+    inputs:
+      - name: torquelimit
+        interface_ref: sig:torquelimit
+    description: Review / 设计要求，待注入验证 · SM64 [fm:comp.controlmotor::omission] Separate motor command and actual torque monitor / 控制任务丢失时独立监测实际转矩并受控限制输出
+  - id: comp:applysteering
+    name: ApplySteering
+    asil: ASIL_D
+    inputs:
+      - name: steeringinhibit
+        interface_ref: sig:steeringinhibit
+      - name: steeringangleraw
+        interface_ref: sig:steeringangleraw
+      - name: directsteerinhibit
+        interface_ref: sig:directsteerinhibit
+    description: Review / 设计要求，待注入验证 · SM56 [fm:comp.applysteering::omission] Independent monitor on applied steering torque / 监测转向执行任务与实际扭矩；故障时断开自动叠加
+  - id: comp:relaybrakerequest
+    name: RelayBrakeRequest
+    asil: ASIL_D
+    outputs:
+      - name: steeringinhibit
+        interface_ref: sig:steeringinhibit
+      - name: brakeintervention
+        interface_ref: sig:brakeintervention
+    description: Review / 设计要求，待注入验证 · SM17 [fm:comp.relaybrakerequest::omission] Watch relay task and block duplicate commands / 监测转发任务，切到有效直连；双路同一请求仅执行一次
+  - id: comp:installbatteryimage
+    name: InstallBatteryImage
+    asil: QM
+    inputs:
+      - name: flashblockindex
+        interface_ref: sig:flashblockindex
+    outputs:
+      - name: installedversion
+        interface_ref: sig:installedversion
+      - name: recoverystatus
+        interface_ref: sig:recoverystatus
+  - id: comp:readbatterydata
+    name: ReadBatteryData
+    asil: QM
+    outputs:
+      - name: batteryvoltage
+        interface_ref: sig:batteryvoltage
+    inputs:
+      - name: requesteddid
+        interface_ref: sig:requesteddid
+  - id: comp:routeclimatesetpoint
+    name: RouteClimateSetpoint
+    asil: QM
+    outputs:
+      - name: temperaturetarget
+        interface_ref: sig:temperaturetarget
+  - id: comp:relaychargelevel
+    name: RelayChargeLevel
+    asil: QM
+    inputs:
+      - name: chargeprogress
+        interface_ref: sig:chargeprogress
+  - id: comp:relayspeed
+    name: RelaySpeed
+    asil: ASIL_C
+    inputs:
+      - name: vehiclespeed
+        interface_ref: sig:vehiclespeed
+    description: Review / 设计要求，待注入验证 · SM67 [fm:comp.relayspeed::omission] Age out relayed speed and check direct ESC feedback / 车速转发任务漏执行时驾驶域使用校验有效的直连反馈
+  - id: comp:checkparkingstate
+    name: CheckParkingState
+    asil: QM
+    inputs:
+      - name: parkingstate
+        interface_ref: sig:parkingstate
+    description: Review / 设计要求，待注入验证 · SM42 [fm:comp.checkparkingstate::omission] Require positive park confirmation before update / 驻车检查任务未响应时禁止进入更新状态
+  - id: comp:prepareshutdown
+    name: PrepareShutdown
+    asil: QM
+    inputs:
+      - name: shutdownrequest
+        interface_ref: sig:shutdownrequest
+    outputs:
+      - name: sleepready
+        interface_ref: sig:sleepready
+  - id: comp:reportbodytraffic
+    name: ReportBodyTraffic
+    asil: QM
+    outputs:
+      - name: bodyanomalycount
+        interface_ref: sig:bodyanomalycount
+  - id: comp:monitorlampduty
+    name: MonitorLampDuty
+    asil: ASIL_B
+    inputs:
+      - name: requested_duty
+        interface_ref: sig:lampduty
+        description: Check commanded PWM duty range / 检查车灯占空比指令范围
+  - id: comp:monitorfoldduration
+    name: MonitorFoldDuration
+    asil: QM
+    inputs:
+      - name: motor_enable
+        interface_ref: sig:foldenable
+        description: Track continuous fold enable time / 监测折叠电机连续使能时长

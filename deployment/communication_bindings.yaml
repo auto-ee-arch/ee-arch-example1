@@ -1,0 +1,586 @@
+communication_bindings:
+  - id: bind:availabledischargepower
+    name: AvailableDischargePower
+    frame_binding:
+      frame_ref: frm:availabledischargepower
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_2
+      rx_ecu_refs:
+        - ecu:ecu_1
+    asil: ASIL_D
+  - id: 'bind:updatepackage'
+    service_binding:
+      service_ref: svc:updatepackage
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:domain_controller_3
+      vlan_id: 1
+      port: 31001
+      consumer_ecu_refs:
+        - ecu:central_computer_1
+      protocol: TCP
+    name: UpdatePackageBinding
+  - id: bind:updatecontrolbinding
+    name: UpdateControlBinding
+    service_binding:
+      service_ref: svc:updatecontrol
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31002
+      consumer_ecu_refs:
+        - ecu:domain_controller_2
+      protocol: TCP
+  - id: bind:securityeventbinding
+    name: SecurityEventBinding
+    service_binding:
+      service_ref: svc:securityevent
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:domain_controller_4
+      vlan_id: 1
+      port: 31003
+      consumer_ecu_refs:
+        - ecu:central_computer_1
+        - ecu:domain_controller_1
+        - ecu:domain_controller_2
+        - ecu:domain_controller_3
+      protocol: TCP
+  - id: bind:incidentuploadbinding
+    name: IncidentUploadBinding
+    service_binding:
+      service_ref: svc:incidentupload
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:domain_controller_3
+      vlan_id: 1
+      port: 31004
+      consumer_ecu_refs:
+        - ecu:domain_controller_4
+      protocol: TCP
+  - id: bind:remotediagnosticsbinding
+    name: RemoteDiagnosticsBinding
+    service_binding:
+      service_ref: svc:remotediagnostics
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31005
+      consumer_ecu_refs:
+        - ecu:domain_controller_3
+      protocol: TCP
+  - id: bind:workshopdiagnosticsbinding
+    name: WorkshopDiagnosticsBinding
+    service_binding:
+      service_ref: svc:workshopdiagnostics
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 13400
+      consumer_ecu_refs:
+        - ecu:domain_controller_5
+      protocol: TCP
+  - id: bind:vehiclemotionbinding
+    name: VehicleMotionBinding
+    service_binding:
+      service_ref: svc:vehiclemotion
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31007
+      consumer_ecu_refs:
+        - ecu:domain_controller_1
+      protocol: TCP
+    asil: ASIL_C
+  - id: bind:driverassistancebinding
+    name: DriverAssistanceBinding
+    service_binding:
+      service_ref: svc:driverassistance
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:domain_controller_1
+      vlan_id: 1
+      port: 31008
+      consumer_ecu_refs:
+        - ecu:domain_controller_2
+      protocol: TCP
+  - id: bind:cabinsettingsbinding
+    name: CabinSettingsBinding
+    service_binding:
+      service_ref: svc:cabinsettings
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31009
+      consumer_ecu_refs:
+        - ecu:domain_controller_2
+      protocol: TCP
+  - id: bind:energystatusbinding
+    name: EnergyStatusBinding
+    service_binding:
+      service_ref: svc:energystatus
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31010
+      consumer_ecu_refs:
+        - ecu:domain_controller_2
+      protocol: TCP
+  - id: bind:driverequestbinding
+    name: DriveRequestBinding
+    service_binding:
+      service_ref: svc:driverequest
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31011
+      consumer_ecu_refs:
+        - ecu:domain_controller_1
+      protocol: TCP
+    asil: ASIL_D
+  - id: bind:powermodebinding
+    name: PowerModeBinding
+    service_binding:
+      service_ref: svc:powermode
+      bus_ref: bus:automotive_ethernet
+      provider_ecu_ref: ecu:central_computer_1
+      vlan_id: 1
+      port: 31012
+      consumer_ecu_refs:
+        - ecu:domain_controller_2
+      protocol: TCP
+  - id: bind:leaddistance
+    name: LeadDistance
+    frame_binding:
+      frame_ref: frm:leaddistance
+      bus_ref: bus:can_fd_3
+      tx_ecu_ref: ecu:ecu_1_3
+      rx_ecu_refs:
+        - ecu:domain_controller_1
+    asil: ASIL_C
+  - id: bind:sideobjectmask
+    name: SideObjectMask
+    frame_binding:
+      frame_ref: frm:sideobjectmask
+      bus_ref: bus:can_fd_3
+      tx_ecu_ref: ecu:ecu_2_3
+      rx_ecu_refs:
+        - ecu:domain_controller_1
+    asil: ASIL_B
+  - id: bind:laneposition
+    name: LanePosition
+    frame_binding:
+      frame_ref: frm:laneposition
+      bus_ref: bus:can_fd_3
+      tx_ecu_ref: ecu:ecu_3_3
+      rx_ecu_refs:
+        - ecu:domain_controller_1
+    asil: ASIL_D
+  - id: bind:playbackvolume
+    name: PlaybackVolume
+    frame_binding:
+      frame_ref: frm:playbackvolume
+      bus_ref: bus:can
+      tx_ecu_ref: ecu:domain_controller_2
+      rx_ecu_refs:
+        - ecu:ecu_2_4
+  - id: bind:nextturncode
+    name: NextTurnCode
+    frame_binding:
+      frame_ref: frm:nextturncode
+      bus_ref: bus:can
+      tx_ecu_ref: ecu:domain_controller_2
+      rx_ecu_refs:
+        - ecu:ecu_3_4
+  - id: bind:batterylevel
+    name: BatteryLevel
+    frame_binding:
+      frame_ref: frm:batterylevel
+      bus_ref: bus:can
+      tx_ecu_ref: ecu:domain_controller_2
+      rx_ecu_refs:
+        - ecu:ecu_1_4
+  - id: bind:temperaturetarget
+    name: TemperatureTarget
+    frame_binding:
+      frame_ref: frm:temperaturetarget
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_3_5
+  - id: bind:keyauthorization
+    name: KeyAuthorization
+    frame_binding:
+      frame_ref: frm:keyauthorization
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:ecu_2_5
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+  - id: bind:windowtarget
+    name: WindowTarget
+    frame_binding:
+      frame_ref: frm:windowtarget
+      bus_ref: bus:lin
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:ecu_1_6
+  - id: bind:lockcommand
+    name: LockCommand
+    frame_binding:
+      frame_ref: frm:lockcommand
+      bus_ref: bus:lin
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:ecu_2_6
+  - id: bind:seatmemoryslot
+    name: SeatMemorySlot
+    frame_binding:
+      frame_ref: frm:seatmemoryslot
+      bus_ref: bus:lin_2
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:ecu_1_7
+  - id: bind:roofclosure
+    name: RoofClosure
+    frame_binding:
+      frame_ref: frm:roofclosure
+      bus_ref: bus:lin_2
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:ecu_2_7
+  - id: bind:mirrorfoldcommand
+    name: MirrorFoldCommand
+    frame_binding:
+      frame_ref: frm:mirrorfoldcommand
+      bus_ref: bus:lin_2
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:ecu_3_6
+  - id: bind:lampmode
+    name: LampMode
+    frame_binding:
+      frame_ref: frm:lampmode
+      bus_ref: bus:lin_3
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:ecu_1_8
+    asil: ASIL_B
+  - id: bind:rainintensity
+    name: RainIntensity
+    frame_binding:
+      frame_ref: frm:rainintensity
+      bus_ref: bus:lin_3
+      tx_ecu_ref: ecu:ecu_2_8
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+    asil: ASIL_A
+  - id: bind:torquelimit
+    name: TorqueLimit
+    frame_binding:
+      frame_ref: frm:torquelimit
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_1
+      rx_ecu_refs:
+        - ecu:ecu_3
+    asil: ASIL_D
+  - id: bind:steeringinhibit
+    name: SteeringInhibit
+    frame_binding:
+      frame_ref: frm:steeringinhibit
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_2_2
+    asil: ASIL_D
+  - id: bind:flashblockindex
+    name: FlashBlockIndex
+    frame_binding:
+      frame_ref: frm:flashblockindex
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_2
+  - id: bind:batteryvoltage
+    name: BatteryVoltage
+    frame_binding:
+      frame_ref: frm:batteryvoltage
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_2
+      rx_ecu_refs:
+        - ecu:central_computer_1
+  - id: bind:vehiclespeed
+    name: VehicleSpeed
+    frame_binding:
+      frame_ref: frm:vehiclespeed
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:ecu_1_2
+      rx_ecu_refs:
+        - ecu:central_computer_1
+    asil: ASIL_C
+  - id: bind:parkingstate
+    name: ParkingState
+    frame_binding:
+      frame_ref: frm:parkingstate
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:ecu_3_2
+      rx_ecu_refs:
+        - ecu:central_computer_1
+    asil: ASIL_C
+  - id: bind:shutdownrequest
+    name: ShutdownRequest
+    frame_binding:
+      frame_ref: frm:shutdownrequest
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1
+  - id: bind:bodyanomalycount
+    name: BodyAnomalyCount
+    frame_binding:
+      frame_ref: frm:bodyanomalycount
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:ecu_1_5
+      rx_ecu_refs:
+        - ecu:central_computer_1
+  - id: bind:chargingpowerlimit
+    name: ChargingPowerLimit
+    frame_binding:
+      frame_ref: frm:chargingpowerlimit
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_2
+      rx_ecu_refs:
+        - ecu:ecu_4
+  - id: bind:converterenable
+    name: ConverterEnable
+    frame_binding:
+      frame_ref: frm:converterenable
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_1
+      rx_ecu_refs:
+        - ecu:ecu_5
+  - id: bind:steeringangleraw
+    name: SteeringAngleRaw
+    frame_binding:
+      frame_ref: frm:steeringangleraw
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:ecu_4_2
+      rx_ecu_refs:
+        - ecu:ecu_2_2
+    asil: ASIL_D
+  - id: bind:brakeintervention
+    name: BrakeIntervention
+    frame_binding:
+      frame_ref: frm:brakeintervention
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_2
+    asil: ASIL_D
+  - id: bind:pressureeventcounter
+    name: PressureEventCounter
+    frame_binding:
+      frame_ref: frm:pressureeventcounter
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:ecu_4_3
+      rx_ecu_refs:
+        - ecu:central_computer_1
+    asil: ASIL_B
+  - id: bind:ambientlight
+    name: AmbientLight
+    frame_binding:
+      frame_ref: frm:ambientlight
+      bus_ref: bus:lin_3
+      tx_ecu_ref: ecu:ecu_2_8
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+    asil: ASIL_B
+  - id: bind:timetocollision
+    name: TimeToCollision
+    frame_binding:
+      frame_ref: frm:timetocollision
+      bus_ref: bus:can_fd_3
+      tx_ecu_ref: ecu:ecu_1_3
+      rx_ecu_refs:
+        - ecu:domain_controller_1
+    asil: ASIL_D
+  - id: bind:parkingclearance
+    name: ParkingClearance
+    frame_binding:
+      frame_ref: frm:parkingclearance
+      bus_ref: bus:can_fd_3
+      tx_ecu_ref: ecu:ecu_2_3
+      rx_ecu_refs:
+        - ecu:domain_controller_1
+    asil: ASIL_B
+  - id: bind:callaudiomode
+    name: CallAudioMode
+    frame_binding:
+      frame_ref: frm:callaudiomode
+      bus_ref: bus:can
+      tx_ecu_ref: ecu:domain_controller_2
+      rx_ecu_refs:
+        - ecu:ecu_2_4
+  - id: bind:wakereason
+    name: WakeReason
+    frame_binding:
+      frame_ref: frm:wakereason
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:ecu_2_5
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+  - id: bind:installedversion
+    name: InstalledVersion
+    frame_binding:
+      frame_ref: frm:installedversion
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_2
+      rx_ecu_refs:
+        - ecu:central_computer_1
+  - id: bind:recoverystatus
+    name: RecoveryStatus
+    frame_binding:
+      frame_ref: frm:recoverystatus
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_2
+      rx_ecu_refs:
+        - ecu:central_computer_1
+  - id: bind:sleepready
+    name: SleepReady
+    frame_binding:
+      frame_ref: frm:sleepready
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_1
+      rx_ecu_refs:
+        - ecu:central_computer_1
+  - id: bind:centrallockswitch
+    name: CentralLockSwitch
+    frame_binding:
+      frame_ref: frm:centrallockswitch
+      bus_ref: bus:lin
+      tx_ecu_ref: ecu:ecu_1_6
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+  - id: bind:chargeprogress
+    name: ChargeProgress
+    frame_binding:
+      frame_ref: frm:chargeprogress
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:ecu_4
+      rx_ecu_refs:
+        - ecu:central_computer_1
+  - id: bind:requesteddid
+    name: RequestedDID
+    frame_binding:
+      frame_ref: frm:requesteddid
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_2
+  - id: bind:vehiclespeed_2
+    name: VehicleSpeed
+    frame_binding:
+      frame_ref: frm:vehiclespeed_2
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+    asil: ASIL_C
+  - id: bind:vehiclespeed_3
+    name: VehicleSpeed
+    frame_binding:
+      frame_ref: frm:vehiclespeed_3
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1
+    asil: ASIL_C
+  - id: bind:parkingstate_2
+    name: ParkingState
+    frame_binding:
+      frame_ref: frm:parkingstate_2
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1
+    asil: ASIL_C
+  - id: bind:parkingstate_3
+    name: ParkingState
+    frame_binding:
+      frame_ref: frm:parkingstate_3
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+    asil: ASIL_C
+  - id: bind:wakereason_2
+    name: WakeReason
+    frame_binding:
+      frame_ref: frm:wakereason_2
+      bus_ref: bus:can_fd
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1
+  - id: bind:wakereason_3
+    name: WakeReason
+    frame_binding:
+      frame_ref: frm:wakereason_3
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_2
+  - id: bind:sleepready_2
+    name: SleepReady
+    frame_binding:
+      frame_ref: frm:sleepready_2
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+  - id: bind:sleepready_3
+    name: SleepReady
+    frame_binding:
+      frame_ref: frm:sleepready_3
+      bus_ref: bus:can_fd_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_2
+  - id: bind:chargeprogress_2
+    name: ChargeProgress
+    frame_binding:
+      frame_ref: frm:chargeprogress_2
+      bus_ref: bus:can_2
+      tx_ecu_ref: ecu:central_computer_1
+      rx_ecu_refs:
+        - ecu:ecu_1_5
+  - id: bind:directbrakerequest
+    name: DirectBrakeRequest
+    frame_binding:
+      frame_ref: frm:directbrakerequest
+      bus_ref: bus:motioncanfd
+      tx_ecu_ref: ecu:domain_controller_1
+      rx_ecu_refs:
+        - ecu:ecu_1_2
+    asil: ASIL_D
+  - id: bind:directsteerinhibit
+    name: DirectSteerInhibit
+    frame_binding:
+      frame_ref: frm:directsteerinhibit
+      bus_ref: bus:motioncanfd
+      tx_ecu_ref: ecu:domain_controller_1
+      rx_ecu_refs:
+        - ecu:ecu_2_2
+    asil: ASIL_D
+  - id: bind:cruisetorquerequest
+    name: CruiseTorqueRequest
+    frame_binding:
+      frame_ref: frm:cruisetorquerequest
+      bus_ref: bus:motioncanfd
+      tx_ecu_ref: ecu:domain_controller_1
+      rx_ecu_refs:
+        - ecu:ecu_1
+    asil: ASIL_C
+  - id: bind:directspeedfeedback
+    name: DirectSpeedFeedback
+    frame_binding:
+      frame_ref: frm:directspeedfeedback
+      bus_ref: bus:motioncanfd
+      tx_ecu_ref: ecu:ecu_1_2
+      rx_ecu_refs:
+        - ecu:domain_controller_1
+    asil: ASIL_C

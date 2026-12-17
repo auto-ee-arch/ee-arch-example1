@@ -1,0 +1,530 @@
+signals:
+  - id: sig:availabledischargepower
+    name: AvailableDischargePower
+    datatype: uint16
+    bit_length: 16
+    unit: kW
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:leaddistance
+    name: LeadDistance
+    datatype: uint16
+    bit_length: 16
+    unit: cm
+    req_refs: []
+    asil: ASIL_C
+    e2e_profile: PROFILE_01
+  - id: sig:sideobjectmask
+    name: SideObjectMask
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_B
+    e2e_profile: PROFILE_01
+  - id: sig:laneposition
+    name: LanePosition
+    datatype: uint16
+    bit_length: 16
+    unit: mm
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:playbackvolume
+    name: PlaybackVolume
+    datatype: uint16
+    bit_length: 16
+    unit: '%'
+    req_refs: []
+  - id: sig:nextturncode
+    name: NextTurnCode
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:batterylevel
+    name: BatteryLevel
+    datatype: uint16
+    bit_length: 16
+    unit: '%'
+    req_refs: []
+  - id: sig:temperaturetarget
+    name: TemperatureTarget
+    datatype: uint16
+    bit_length: 16
+    unit: K
+    req_refs: []
+  - id: sig:keyauthorization
+    name: KeyAuthorization
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:windowtarget
+    name: WindowTarget
+    datatype: uint16
+    bit_length: 16
+    unit: '%'
+    req_refs: []
+  - id: sig:lockcommand
+    name: LockCommand
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:seatmemoryslot
+    name: SeatMemorySlot
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:roofclosure
+    name: RoofClosure
+    datatype: uint16
+    bit_length: 16
+    unit: '%'
+    req_refs: []
+  - id: sig:mirrorfoldcommand
+    name: MirrorFoldCommand
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:lampmode
+    name: LampMode
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_B
+    e2e_profile: PROFILE_01
+  - id: sig:rainintensity
+    name: RainIntensity
+    datatype: uint16
+    bit_length: 16
+    unit: '%'
+    req_refs: []
+    asil: ASIL_A
+    e2e_profile: PROFILE_01
+  - id: sig:torquelimit
+    name: TorqueLimit
+    datatype: uint16
+    bit_length: 16
+    unit: Nm
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:steeringinhibit
+    name: SteeringInhibit
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:flashblockindex
+    name: FlashBlockIndex
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:batteryvoltage
+    name: BatteryVoltage
+    datatype: uint16
+    bit_length: 16
+    unit: V
+    req_refs: []
+  - id: sig:vehiclespeed
+    name: VehicleSpeed
+    datatype: uint16
+    bit_length: 16
+    unit: km/h
+    req_refs: []
+    asil: ASIL_C
+    e2e_profile: PROFILE_01
+  - id: sig:parkingstate
+    name: ParkingState
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_C
+    e2e_profile: PROFILE_01
+  - id: sig:shutdownrequest
+    name: ShutdownRequest
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:bodyanomalycount
+    name: BodyAnomalyCount
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:chargingpowerlimit
+    name: ChargingPowerLimit
+    datatype: uint16
+    bit_length: 16
+    unit: kW
+    req_refs: []
+  - id: sig:converterenable
+    name: ConverterEnable
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:steeringangleraw
+    name: SteeringAngleRaw
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:brakeintervention
+    name: BrakeIntervention
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:pressureeventcounter
+    name: PressureEventCounter
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_B
+    e2e_profile: PROFILE_01
+  - id: sig:ambientlight
+    name: AmbientLight
+    datatype: uint16
+    bit_length: 16
+    unit: lx
+    req_refs: []
+    asil: ASIL_B
+    e2e_profile: PROFILE_01
+  - id: sig:timetocollision
+    name: TimeToCollision
+    datatype: uint16
+    bit_length: 16
+    unit: ms
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:parkingclearance
+    name: ParkingClearance
+    datatype: uint16
+    bit_length: 16
+    unit: cm
+    req_refs: []
+    asil: ASIL_B
+    e2e_profile: PROFILE_01
+  - id: sig:callaudiomode
+    name: CallAudioMode
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:wakereason
+    name: WakeReason
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:installedversion
+    name: InstalledVersion
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:recoverystatus
+    name: RecoveryStatus
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:sleepready
+    name: SleepReady
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:centrallockswitch
+    name: CentralLockSwitch
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:chargeprogress
+    name: ChargeProgress
+    datatype: uint16
+    bit_length: 16
+    unit: '%'
+    req_refs: []
+  - id: sig:requesteddid
+    name: RequestedDID
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+  - id: sig:rainadc
+    datatype: uint8
+    bit_length: 8
+    name: RainAdc
+    description: Rain sensor ADC count / 雨量传感器采样值
+  - id: sig:lightadc
+    datatype: uint8
+    bit_length: 8
+    name: LightAdc
+    description: Light sensor ADC count / 光照传感器采样值
+  - id: sig:lampduty
+    datatype: uint8
+    bit_length: 8
+    name: LampDuty
+    description: Lamp duty command / 车灯占空比指令
+  - id: sig:lockinput
+    datatype: uint8
+    bit_length: 1
+    name: LockInput
+    description: Door lock button / 车门锁止按钮
+  - id: sig:foldenable
+    datatype: uint8
+    bit_length: 1
+    name: FoldEnable
+    description: Folding motor enable / 折叠电机使能
+  - id: sig:brakeinterventioncrc
+    datatype: uint8
+    bit_length: 8
+    name: BrakeInterventionCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:brakeinterventioncounter
+    datatype: uint8
+    bit_length: 4
+    name: BrakeInterventionCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:torquelimitcrc
+    datatype: uint8
+    bit_length: 8
+    name: TorqueLimitCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:torquelimitcounter
+    datatype: uint8
+    bit_length: 4
+    name: TorqueLimitCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:availabledischargepowercrc
+    datatype: uint8
+    bit_length: 8
+    name: AvailableDischargePowerCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:availabledischargepowercounter
+    datatype: uint8
+    bit_length: 4
+    name: AvailableDischargePowerCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:steeringanglerawcrc
+    datatype: uint8
+    bit_length: 8
+    name: SteeringAngleRawCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:steeringanglerawcounter
+    datatype: uint8
+    bit_length: 4
+    name: SteeringAngleRawCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:steeringinhibitcrc
+    datatype: uint8
+    bit_length: 8
+    name: SteeringInhibitCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:steeringinhibitcounter
+    datatype: uint8
+    bit_length: 4
+    name: SteeringInhibitCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:lanepositioncrc
+    datatype: uint8
+    bit_length: 8
+    name: LanePositionCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:lanepositioncounter
+    datatype: uint8
+    bit_length: 4
+    name: LanePositionCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:timetocollisioncrc
+    datatype: uint8
+    bit_length: 8
+    name: TimeToCollisionCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:timetocollisioncounter
+    datatype: uint8
+    bit_length: 4
+    name: TimeToCollisionCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:leaddistancecrc
+    datatype: uint8
+    bit_length: 8
+    name: LeadDistanceCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:leaddistancecounter
+    datatype: uint8
+    bit_length: 4
+    name: LeadDistanceCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:parkingclearancecrc
+    datatype: uint8
+    bit_length: 8
+    name: ParkingClearanceCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:parkingclearancecounter
+    datatype: uint8
+    bit_length: 4
+    name: ParkingClearanceCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:sideobjectmaskcrc
+    datatype: uint8
+    bit_length: 8
+    name: SideObjectMaskCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:sideobjectmaskcounter
+    datatype: uint8
+    bit_length: 4
+    name: SideObjectMaskCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:pressureeventcountercrc
+    datatype: uint8
+    bit_length: 8
+    name: PressureEventCounterCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:pressureeventcountercounter
+    datatype: uint8
+    bit_length: 4
+    name: PressureEventCounterCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:lampmodecrc
+    datatype: uint8
+    bit_length: 8
+    name: LampModeCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:lampmodecounter
+    datatype: uint8
+    bit_length: 4
+    name: LampModeCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:ambientlightcrc
+    datatype: uint8
+    bit_length: 8
+    name: AmbientLightCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:ambientlightcounter
+    datatype: uint8
+    bit_length: 4
+    name: AmbientLightCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:rainintensitycrc
+    datatype: uint8
+    bit_length: 8
+    name: RainIntensityCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:rainintensitycounter
+    datatype: uint8
+    bit_length: 4
+    name: RainIntensityCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:vehiclespeedcrc
+    datatype: uint8
+    bit_length: 8
+    name: VehicleSpeedCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:vehiclespeedcounter
+    datatype: uint8
+    bit_length: 4
+    name: VehicleSpeedCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:parkingstatecrc
+    datatype: uint8
+    bit_length: 8
+    name: ParkingStateCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:parkingstatecounter
+    datatype: uint8
+    bit_length: 4
+    name: ParkingStateCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:directbrakerequest
+    name: DirectBrakeRequest
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:directsteerinhibit
+    name: DirectSteerInhibit
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_D
+    e2e_profile: PROFILE_01
+  - id: sig:cruisetorquerequest
+    name: CruiseTorqueRequest
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_C
+    e2e_profile: PROFILE_01
+  - id: sig:directspeedfeedback
+    name: DirectSpeedFeedback
+    datatype: uint16
+    bit_length: 16
+    unit: ''
+    req_refs: []
+    asil: ASIL_C
+    e2e_profile: PROFILE_01
+  - id: sig:directbrakerequestcrc
+    datatype: uint8
+    bit_length: 8
+    name: DirectBrakeRequestCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:directbrakerequestcounter
+    datatype: uint8
+    bit_length: 4
+    name: DirectBrakeRequestCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:directsteerinhibitcrc
+    datatype: uint8
+    bit_length: 8
+    name: DirectSteerInhibitCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:directsteerinhibitcounter
+    datatype: uint8
+    bit_length: 4
+    name: DirectSteerInhibitCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:cruisetorquerequestcrc
+    datatype: uint8
+    bit_length: 8
+    name: CruiseTorqueRequestCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:cruisetorquerequestcounter
+    datatype: uint8
+    bit_length: 4
+    name: CruiseTorqueRequestCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器
+  - id: sig:directspeedfeedbackcrc
+    datatype: uint8
+    bit_length: 8
+    name: DirectSpeedFeedbackCrc
+    description: E2E P01 CRC8 / 端到端校验字节
+  - id: sig:directspeedfeedbackcounter
+    datatype: uint8
+    bit_length: 4
+    name: DirectSpeedFeedbackCounter
+    description: E2E P01 sequence 0-14 / 端到端循环计数器

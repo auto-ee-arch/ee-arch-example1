@@ -1,0 +1,41 @@
+io_allocations:
+  - id: alloc:hw_comp_samplerainlight_in_light_sense
+    name: 'Hardware I/O: comp:samplerainlight.in.light_sense'
+    port_ref: comp:samplerainlight.in.light_sense
+    ecu_ref: ecu:ecu_2_8
+    channel: light_sense
+    channel_type: AI
+    variants:
+      - default
+  - id: alloc:hw_comp_samplerainlight_in_rain_sense
+    name: 'Hardware I/O: comp:samplerainlight.in.rain_sense'
+    port_ref: comp:samplerainlight.in.rain_sense
+    ecu_ref: ecu:ecu_2_8
+    channel: rain_sense
+    channel_type: AI
+    variants:
+      - default
+  - id: alloc:hw_comp_driveheadlamps_out_lamp_pwm
+    name: 'Hardware I/O: comp:driveheadlamps.out.lamp_pwm'
+    port_ref: comp:driveheadlamps.out.lamp_pwm
+    ecu_ref: ecu:ecu_1_8
+    channel: lamp_pwm
+    channel_type: PWM
+    variants:
+      - default
+  - id: alloc:hw_comp_driveleftwindow_in_lock_switch
+    name: 'Hardware I/O: comp:driveleftwindow.in.lock_switch'
+    port_ref: comp:driveleftwindow.in.lock_switch
+    ecu_ref: ecu:ecu_1_6
+    channel: lock_switch
+    channel_type: DI
+    variants:
+      - default
+  - id: alloc:hw_comp_positionmirror_out_fold_enable
+    name: 'Hardware I/O: comp:positionmirror.out.fold_enable'
+    port_ref: comp:positionmirror.out.fold_enable
+    ecu_ref: ecu:ecu_3_6
+    channel: fold_enable
+    channel_type: DO
+    variants:
+      - default

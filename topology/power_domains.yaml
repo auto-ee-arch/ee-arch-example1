@@ -1,0 +1,55 @@
+power_domains:
+  - id: pwr:auxiliary12v
+    name: Auxiliary12V
+    description: Regulated low voltage supply for vehicle electronics / 车载电子设备低压配电，功率为示例设计估值 | Review / 设计要求，待注入验证 · SM07 [fm:pwr.auxiliary12v::loss] Isolate failed primary feed and prove independent reserve transfer / 切断主低压电源，验证后备独立供电及隔离；同时检查回流和反灌 | SM08 [fm:pwr.body::open] Monitor body fuse and isolate faults from reserve B / 断开车身支路，检查车身控制、灯具和传感器后备供电 | SM15 [fm:pwr.drive::open] Isolate drive fuse, test protected control supply / 断开动力支路，验证控制器后备切换；执行功率另测 | SM22 [fm:pwr.core::open] Sense core branch loss and verify ADAS transfer / 切断主干支路，检查驾驶域与网关转入独立后备支路 | SM32 [fm:pwr.cabin::open] Check backup supply to camera and radars / 断开座舱感知支路，验证雷达摄像头切换；仪表告警供电另查
+    supply_voltage_v: 12
+    capacity_w: 960
+    source_capacity_w: 1200
+    channels:
+      - id: pwr:core
+        name: Backbone
+        rated_current_a: 20
+        derating_factor: 0.9
+        wake_capable: true
+      - id: pwr:drive
+        name: DriveAndChassis
+        rated_current_a: 20
+        derating_factor: 0.9
+        wake_capable: true
+      - id: pwr:cabin
+        name: CockpitAndPerception
+        rated_current_a: 20
+        derating_factor: 0.9
+        wake_capable: true
+      - id: pwr:body
+        name: BodyAndComfort
+        rated_current_a: 20
+        derating_factor: 0.9
+        wake_capable: true
+  - id: pwr:bench
+    name: Bench
+    description: External tester supply / 外接诊断仪独立电源
+    supply_voltage_v: 12
+    capacity_w: 60
+    source_capacity_w: 60
+    channels:
+      - id: pwr:tester
+        name: WorkshopFeed
+        rated_current_a: 5
+  - id: pwr:reserve12v
+    name: Reserve12V
+    description: Independent backup battery, isolated returns and ORing, separately fused harness. Detect undervoltage and latent feed loss, load test at startup. Electronics only / 独立后备电池、隔离回流、双路防反灌，分开熔断和布线；启动带载自检，监测欠压及支路掉电。仅控制电子负载，待验证
+    supply_voltage_v: 12
+    capacity_w: 480
+    source_capacity_w: 600
+    channels:
+      - id: pwr:reserve_a
+        name: ReservePerception
+        rated_current_a: 20
+        derating_factor: 0.9
+        wake_capable: true
+      - id: pwr:reserve_b
+        name: ReserveControl
+        rated_current_a: 20
+        derating_factor: 0.9
+        wake_capable: true

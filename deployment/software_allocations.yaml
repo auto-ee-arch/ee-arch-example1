@@ -1,0 +1,479 @@
+software_allocations:
+  - id: alloc:collectsoftwareversions_on_gateway
+    name: CollectSoftwareVersions on Gateway
+    component_ref: comp:collectsoftwareversions
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:resumepackagedownload_on_t_box
+    name: ResumePackageDownload on T-Box
+    component_ref: comp:resumepackagedownload
+    ecu_ref: ecu:domain_controller_3
+  - id: alloc:verifypackagesignature_on_gateway
+    name: VerifyPackageSignature on Gateway
+    component_ref: comp:verifypackagesignature
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:checkinstallconsent_on_gateway
+    name: CheckInstallConsent on Gateway
+    component_ref: comp:checkinstallconsent
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:scheduleflashing_on_gateway
+    name: ScheduleFlashing on Gateway
+    component_ref: comp:scheduleflashing
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:verifyinstalledversion_on_gateway
+    name: VerifyInstalledVersion on Gateway
+    component_ref: comp:verifyinstalledversion
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:rollbacksoftware_on_gateway
+    name: RollbackSoftware on Gateway
+    component_ref: comp:rollbacksoftware
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:detectbusanomaly_on_gateway
+    name: DetectBusAnomaly on Gateway
+    component_ref: comp:detectbusanomaly
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:detectadasserviceanomaly_on_adas
+    name: DetectAdasServiceAnomaly on ADAS
+    component_ref: comp:detectadasserviceanomaly
+    ecu_ref: ecu:domain_controller_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:monitorcabinconnections_on_info
+    name: MonitorCabinConnections on Info
+    component_ref: comp:monitorcabinconnections
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:detectremotesessionanomaly_on_t_box
+    name: DetectRemoteSessionAnomaly on T-Box
+    component_ref: comp:detectremotesessionanomaly
+    ecu_ref: ecu:domain_controller_3
+  - id: alloc:correlatesecurityevents_on_sec
+    name: CorrelateSecurityEvents on Sec
+    component_ref: comp:correlatesecurityevents
+    ecu_ref: ecu:domain_controller_4
+  - id: alloc:uploadsecurityincident_on_t_box
+    name: UploadSecurityIncident on T-Box
+    component_ref: comp:uploadsecurityincident
+    ecu_ref: ecu:domain_controller_3
+  - id: alloc:adaptivecruisecontrol_on_adas
+    name: AdaptiveCruiseControl on ADAS
+    component_ref: comp:adaptivecruisecontrol
+    ecu_ref: ecu:domain_controller_1
+    asil: ASIL_C
+    partition: SafetyC
+    partition_asil: ASIL_C
+  - id: alloc:automaticemergencybraking_on_adas
+    name: AutomaticEmergencyBraking on ADAS
+    component_ref: comp:automaticemergencybraking
+    ecu_ref: ecu:domain_controller_1
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:lanekeepingassist_on_adas
+    name: LaneKeepingAssist on ADAS
+    component_ref: comp:lanekeepingassist
+    ecu_ref: ecu:domain_controller_1
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:blindspotwarning_on_adas
+    name: BlindSpotWarning on ADAS
+    component_ref: comp:blindspotwarning
+    ecu_ref: ecu:domain_controller_1
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:parkingsteeringassist_on_adas
+    name: ParkingSteeringAssist on ADAS
+    component_ref: comp:parkingsteeringassist
+    ecu_ref: ecu:domain_controller_1
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:notifysensorloss_on_adas
+    name: NotifySensorLoss on ADAS
+    component_ref: comp:notifysensorloss
+    ecu_ref: ecu:domain_controller_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:routeremotesession_on_gateway
+    name: RouteRemoteSession on Gateway
+    component_ref: comp:routeremotesession
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:readremotedtc_on_t_box
+    name: ReadRemoteDTC on T-Box
+    component_ref: comp:readremotedtc
+    ecu_ref: ecu:domain_controller_3
+  - id: alloc:clearauthorizeddtc_on_gateway
+    name: ClearAuthorizedDTC on Gateway
+    component_ref: comp:clearauthorizeddtc
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:readdataidentifier_on_gateway
+    name: ReadDataIdentifier on Gateway
+    component_ref: comp:readdataidentifier
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:handlelocaldoip_on_gateway
+    name: HandleLocalDoIP on Gateway
+    component_ref: comp:handlelocaldoip
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:returndiagnosticresponse_on_gateway
+    name: ReturnDiagnosticResponse on Gateway
+    component_ref: comp:returndiagnosticresponse
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:controlmediaplayback_on_info
+    name: ControlMediaPlayback on Info
+    component_ref: comp:controlmediaplayback
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:displaynavigation_on_info
+    name: DisplayNavigation on Info
+    component_ref: comp:displaynavigation
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:routebluetoothcall_on_info
+    name: RouteBluetoothCall on Info
+    component_ref: comp:routebluetoothcall
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:setclimatebyvoice_on_info
+    name: SetClimateByVoice on Info
+    component_ref: comp:setclimatebyvoice
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:configureautolock_on_info
+    name: ConfigureAutoLock on Info
+    component_ref: comp:configureautolock
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:displaystateofcharge_on_info
+    name: DisplayStateOfCharge on Info
+    component_ref: comp:displaystateofcharge
+    ecu_ref: ecu:domain_controller_2
+  - id: alloc:automaticlighting_on_bcm
+    name: AutomaticLighting on BCM
+    component_ref: comp:automaticlighting
+    ecu_ref: ecu:ecu_1_5
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:rainsensitivewiping_on_bcm
+    name: RainSensitiveWiping on BCM
+    component_ref: comp:rainsensitivewiping
+    ecu_ref: ecu:ecu_1_5
+    asil: ASIL_A
+    partition: SafetyA
+    partition_asil: ASIL_A
+  - id: alloc:synchronizedoorlocks_on_bcm
+    name: SynchronizeDoorLocks on BCM
+    component_ref: comp:synchronizedoorlocks
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:controlwindows_on_bcm
+    name: ControlWindows on BCM
+    component_ref: comp:controlwindows
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:foldmirrors_on_bcm
+    name: FoldMirrors on BCM
+    component_ref: comp:foldmirrors
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:unlockwithkey_on_bcm
+    name: UnlockWithKey on BCM
+    component_ref: comp:unlockwithkey
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:recallseatposition_on_bcm
+    name: RecallSeatPosition on BCM
+    component_ref: comp:recallseatposition
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:closeroofonrain_on_bcm
+    name: CloseRoofOnRain on BCM
+    component_ref: comp:closeroofonrain
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:warnlowpressure_on_tpms
+    name: WarnLowPressure on TPMS
+    component_ref: comp:warnlowpressure
+    ecu_ref: ecu:ecu_4_3
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:limitdrivetorque_on_vcu
+    name: LimitDriveTorque on VCU
+    component_ref: comp:limitdrivetorque
+    ecu_ref: ecu:ecu_1
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:reportdischargelimit_on_bms
+    name: ReportDischargeLimit on BMS
+    component_ref: comp:reportdischargelimit
+    ecu_ref: ecu:ecu_2
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:regulatecharging_on_obc
+    name: RegulateCharging on OBC
+    component_ref: comp:regulatecharging
+    ecu_ref: ecu:ecu_4
+  - id: alloc:maintainlowvoltage_on_dcdc
+    name: MaintainLowVoltage on DCDC
+    component_ref: comp:maintainlowvoltage
+    ecu_ref: ecu:ecu_5
+  - id: alloc:reportvehiclespeed_on_esc
+    name: ReportVehicleSpeed on ESC
+    component_ref: comp:reportvehiclespeed
+    ecu_ref: ecu:ecu_1_2
+    asil: ASIL_C
+    partition: SafetyC
+    partition_asil: ASIL_C
+  - id: alloc:reportsteeringangle_on_sas
+    name: ReportSteeringAngle on SAS
+    component_ref: comp:reportsteeringangle
+    ecu_ref: ecu:ecu_4_2
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:requesttorquereduction_on_esc
+    name: RequestTorqueReduction on ESC
+    component_ref: comp:requesttorquereduction
+    ecu_ref: ecu:ecu_1_2
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:confirmparkingbrake_on_epb
+    name: ConfirmParkingBrake on EPB
+    component_ref: comp:confirmparkingbrake
+    ecu_ref: ecu:ecu_3_2
+    asil: ASIL_C
+    partition: SafetyC
+    partition_asil: ASIL_C
+  - id: alloc:wakeonentry_on_bcm
+    name: WakeOnEntry on BCM
+    component_ref: comp:wakeonentry
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:coordinateshutdown_on_gateway
+    name: CoordinateShutdown on Gateway
+    component_ref: comp:coordinateshutdown
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:enternetworksleep_on_gateway
+    name: EnterNetworkSleep on Gateway
+    component_ref: comp:enternetworksleep
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:measureleadrange_on_frontradar
+    name: MeasureLeadRange on FrontRadar
+    component_ref: comp:measureleadrange
+    ecu_ref: ecu:ecu_1_3
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:detectsidetarget_on_cornerradar
+    name: DetectSideTarget on CornerRadar
+    component_ref: comp:detectsidetarget
+    ecu_ref: ecu:ecu_2_3
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:measurelaneoffset_on_frontcamera
+    name: MeasureLaneOffset on FrontCamera
+    component_ref: comp:measurelaneoffset
+    ecu_ref: ecu:ecu_3_3
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:amplifyaudio_on_amp
+    name: AmplifyAudio on AMP
+    component_ref: comp:amplifyaudio
+    ecu_ref: ecu:ecu_2_4
+  - id: alloc:renderturnarrow_on_hud
+    name: RenderTurnArrow on HUD
+    component_ref: comp:renderturnarrow
+    ecu_ref: ecu:ecu_3_4
+  - id: alloc:renderchargegauge_on_cluster
+    name: RenderChargeGauge on Cluster
+    component_ref: comp:renderchargegauge
+    ecu_ref: ecu:ecu_1_4
+  - id: alloc:regulatecabintemp_on_hvac
+    name: RegulateCabinTemp on HVAC
+    component_ref: comp:regulatecabintemp
+    ecu_ref: ecu:ecu_3_5
+  - id: alloc:authenticatekey_on_peps
+    name: AuthenticateKey on PEPS
+    component_ref: comp:authenticatekey
+    ecu_ref: ecu:ecu_2_5
+  - id: alloc:driveleftwindow_on_driverdoor
+    name: DriveLeftWindow on DriverDoor
+    component_ref: comp:driveleftwindow
+    ecu_ref: ecu:ecu_1_6
+  - id: alloc:driverightlock_on_passengerdoor
+    name: DriveRightLock on PassengerDoor
+    component_ref: comp:driverightlock
+    ecu_ref: ecu:ecu_2_6
+  - id: alloc:positionseat_on_seat
+    name: PositionSeat on Seat
+    component_ref: comp:positionseat
+    ecu_ref: ecu:ecu_1_7
+  - id: alloc:driveroof_on_sunroof
+    name: DriveRoof on Sunroof
+    component_ref: comp:driveroof
+    ecu_ref: ecu:ecu_2_7
+  - id: alloc:positionmirror_on_mirror
+    name: PositionMirror on Mirror
+    component_ref: comp:positionmirror
+    ecu_ref: ecu:ecu_3_6
+  - id: alloc:driveheadlamps_on_lamps
+    name: DriveHeadlamps on Lamps
+    component_ref: comp:driveheadlamps
+    ecu_ref: ecu:ecu_1_8
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:samplerainlight_on_rainlight
+    name: SampleRainLight on RainLight
+    component_ref: comp:samplerainlight
+    ecu_ref: ecu:ecu_2_8
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:controlmotor_on_mcu
+    name: ControlMotor on MCU
+    component_ref: comp:controlmotor
+    ecu_ref: ecu:ecu_3
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:applysteering_on_eps
+    name: ApplySteering on EPS
+    component_ref: comp:applysteering
+    ecu_ref: ecu:ecu_2_2
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:relaybrakerequest_on_gateway
+    name: RelayBrakeRequest on Gateway
+    component_ref: comp:relaybrakerequest
+    ecu_ref: ecu:central_computer_1
+    asil: ASIL_D
+    partition: SafetyD
+    partition_asil: ASIL_D
+  - id: alloc:installbatteryimage_on_bms
+    name: InstallBatteryImage on BMS
+    component_ref: comp:installbatteryimage
+    ecu_ref: ecu:ecu_2
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:readbatterydata_on_bms
+    name: ReadBatteryData on BMS
+    component_ref: comp:readbatterydata
+    ecu_ref: ecu:ecu_2
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:routeclimatesetpoint_on_gateway
+    name: RouteClimateSetpoint on Gateway
+    component_ref: comp:routeclimatesetpoint
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:relaychargelevel_on_gateway
+    name: RelayChargeLevel on Gateway
+    component_ref: comp:relaychargelevel
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:relayspeed_on_gateway
+    name: RelaySpeed on Gateway
+    component_ref: comp:relayspeed
+    ecu_ref: ecu:central_computer_1
+    asil: ASIL_C
+    partition: SafetyC
+    partition_asil: ASIL_C
+  - id: alloc:checkparkingstate_on_gateway
+    name: CheckParkingState on Gateway
+    component_ref: comp:checkparkingstate
+    ecu_ref: ecu:central_computer_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:prepareshutdown_on_vcu
+    name: PrepareShutdown on VCU
+    component_ref: comp:prepareshutdown
+    ecu_ref: ecu:ecu_1
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:reportbodytraffic_on_bcm
+    name: ReportBodyTraffic on BCM
+    component_ref: comp:reportbodytraffic
+    ecu_ref: ecu:ecu_1_5
+    asil: QM
+    partition: QualityQM
+    partition_asil: QM
+  - id: alloc:monitorlampduty_on_lamps
+    name: MonitorLampDuty on Lamps
+    component_ref: comp:monitorlampduty
+    ecu_ref: ecu:ecu_1_8
+    asil: ASIL_B
+    partition: SafetyB
+    partition_asil: ASIL_B
+  - id: alloc:monitorfoldduration_on_mirror
+    name: MonitorFoldDuration on Mirror
+    component_ref: comp:monitorfoldduration
+    ecu_ref: ecu:ecu_3_6
