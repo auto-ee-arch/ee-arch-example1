@@ -1,0 +1,35 @@
+name: Deploy Architecture Explorer to GitHub Pages
+
+# Deploys this repository's static Arction Web Architecture Explorer using the
+# organization-reusable workflow from auto-ee-arch/arction (ADR 0029).
+#
+# Prerequisites in GitHub repository settings:
+# 1. Settings -> Pages -> Source: GitHub Actions
+# 2. Settings -> Environments -> `github-pages` -> Deployment branches and tags:
+#    allow `main` and `v*` tags.
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: read
+  packages: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    uses: auto-ee-arch/arction/.github/workflows/reusable-deploy-pages.yml@main
+    with:
+      project_path: .
+      max_tags: 5
+      image_tag: latest
